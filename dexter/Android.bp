@@ -1,0 +1,27 @@
+cc_binary {
+    name: "dexter",
+    srcs: [
+        "dexter.cc",
+        "dissasembler.cc",
+        "experimental.cc",
+        "main.cc",
+    ],
+    static_libs: [
+        "slicer",
+    ],
+    rtti: true,
+    host_supported: true,
+    device_supported: true,
+    target: {
+        host: {
+            shared_libs: ["libz-host"],
+        },
+        android: {
+            shared_libs: ["libz"],
+        },
+    },
+    // TODO Fix this warning
+    cflags: ["-Wno-error=non-virtual-dtor"],
+    // TODO move includes so this isn't needed.
+    include_dirs: ["tools/dexter"],
+}

@@ -12,12 +12,12 @@ cc_binary(
         "main.cc",
     ],
     copts = ANDROID_COPTS + [
-        "-Itools/base/profiler/native/dex",
+        "-Itools/dexter",
     ],
     linkopts = ANDROID_LINKOPTS,
     visibility = ["//visibility:public"],
     deps = [
-        "//tools/base/profiler/native/dex/slicer",
+        "//tools/dexter/slicer",
         "@zlib_repo//:zlib",
     ],
 )
@@ -27,7 +27,7 @@ py_test(
     srcs = ["dexter_tests.py"],
     args = ["-cmd=$(location dexter)"],
     data = [
-        "//tools/base/profiler/native/dex/dexter",
+        "//tools/dexter/dexter",
         "//tools/base/profiler/native/testdata:dex",
     ],
 )
