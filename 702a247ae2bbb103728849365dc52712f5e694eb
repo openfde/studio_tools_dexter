@@ -22,6 +22,30 @@
       "revId": "702a247ae2bbb103728849365dc52712f5e694eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebe4c14c_fdc8bb47",
+        "filename": "dexter/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1047769
+      },
+      "writtenOn": "2017-09-01T21:27:45Z",
+      "side": 1,
+      "message": "I\u0027d much rather simply fix those in followups TBH. The non-virtual-dtor is only here because by default the android cflags includes -Werror,-Wnon-virtual-dtor so we need it to compile at all.",
+      "parentUuid": "15feb8c0_7cda9ad2",
+      "range": {
+        "startLine": 24,
+        "startChar": 15,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "702a247ae2bbb103728849365dc52712f5e694eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
