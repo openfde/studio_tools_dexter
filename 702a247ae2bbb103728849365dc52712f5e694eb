@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15feb8c0_7cda9ad2",
+        "filename": "dexter/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1084818
+      },
+      "writtenOn": "2017-09-01T18:16:01Z",
+      "side": 1,
+      "message": "Can we add\n-wNo-unused-parameter\n-Wno-sign-compare\n-Werror\n\nso that the build stays clean? What is the point of warnings if nobody listens to them...\n\nI think slicer needs the same treatment.",
+      "range": {
+        "startLine": 24,
+        "startChar": 15,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "702a247ae2bbb103728849365dc52712f5e694eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
