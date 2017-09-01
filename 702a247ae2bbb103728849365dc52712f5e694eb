@@ -46,6 +46,30 @@
       "revId": "702a247ae2bbb103728849365dc52712f5e694eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "346501e2_f1d25142",
+        "filename": "dexter/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2017-09-01T21:35:47Z",
+      "side": 1,
+      "message": "FYI, this warning leads to clang inserting intentional calls to undefined instructions, especially on darwin.\n\nPlease silence all the warnings when you check this in, with todo bugs to re-enable the warning and remove the -Wno-* flags.",
+      "parentUuid": "ebe4c14c_fdc8bb47",
+      "range": {
+        "startLine": 24,
+        "startChar": 15,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "702a247ae2bbb103728849365dc52712f5e694eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
