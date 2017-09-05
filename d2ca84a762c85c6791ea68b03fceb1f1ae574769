@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65b0a67b_48e833a5",
+        "filename": "slicer/writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1110533
+      },
+      "writtenOn": "2017-09-05T22:40:57Z",
+      "side": 1,
+      "message": "Just a suggestion: I\u0027d use \"\u003d default\" instead of {} - the former expresses the intention better and it\u0027s a good practice since it allows the definition to be trivial if applicable.",
+      "range": {
+        "startLine": 175,
+        "startChar": 25,
+        "endLine": 175,
+        "endChar": 27
+      },
+      "revId": "d2ca84a762c85c6791ea68b03fceb1f1ae574769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
