@@ -7,7 +7,7 @@ cc_binary {
         "main.cc",
     ],
     static_libs: [
-        "slicer",
+        "libslicer",
     ],
     rtti: true,
     host_supported: true,
