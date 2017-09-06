@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8417c45_2f010279",
+        "filename": "OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1084818
+      },
+      "writtenOn": "2017-09-06T22:03:16Z",
+      "side": 1,
+      "message": "I don\u0027t really know anything about the internals. I am just a user.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 19
+      },
+      "revId": "2e02cc8990e6a56de573fa3319ea540d961d9398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
