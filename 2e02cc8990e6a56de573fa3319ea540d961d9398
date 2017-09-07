@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bf477847_fb3fdc1c",
+        "filename": "OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047769
+      },
+      "writtenOn": "2017-09-07T15:54:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d48e169f_3e310fc3",
+      "revId": "2e02cc8990e6a56de573fa3319ea540d961d9398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8417c45_2f010279",
         "filename": "OWNERS",
         "patchSetId": 2
