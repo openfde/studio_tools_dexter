@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5dd7db1a_abfa11ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1047769
+      },
+      "writtenOn": "2017-10-26T21:52:04Z",
+      "side": 1,
+      "message": "Add this to the commit message pls:\n\nThe runtime can slightly corrupt this header field on some versions of android.\n\nThis can lead to the size being 4 bytes too small on some dex files.\n\nBug: 65452964",
+      "revId": "edee7ae3520f2efe2c060cee6fa558bd63f6c556",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
