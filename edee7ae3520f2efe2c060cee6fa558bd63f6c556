@@ -16,6 +16,52 @@
       "revId": "edee7ae3520f2efe2c060cee6fa558bd63f6c556",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db1fcffd_f5880747",
+        "filename": "slicer/reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1047769
+      },
+      "writtenOn": "2017-10-26T21:52:50Z",
+      "side": 1,
+      "message": "include: b/65452964",
+      "range": {
+        "startLine": 938,
+        "startChar": 0,
+        "endLine": 938,
+        "endChar": 70
+      },
+      "revId": "edee7ae3520f2efe2c060cee6fa558bd63f6c556",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "728da849_1299d488",
+        "filename": "slicer/reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1047769
+      },
+      "writtenOn": "2017-10-26T21:52:50Z",
+      "side": 1,
+      "message": "see above.",
+      "range": {
+        "startLine": 960,
+        "startChar": 0,
+        "endLine": 960,
+        "endChar": 70
+      },
+      "revId": "edee7ae3520f2efe2c060cee6fa558bd63f6c556",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
