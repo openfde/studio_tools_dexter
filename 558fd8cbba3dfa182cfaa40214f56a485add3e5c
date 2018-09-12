@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d11048a3_23287ea7",
+        "filename": "slicer/dex_bytecode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1052399
+      },
+      "writtenOn": "2018-09-12T22:27:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2df2d4d_86e64087",
+      "range": {
+        "startLine": 858,
+        "startChar": 32,
+        "endLine": 858,
+        "endChar": 46
+      },
+      "revId": "558fd8cbba3dfa182cfaa40214f56a485add3e5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "985d9f5d_9980d348",
         "filename": "slicer/export/slicer/common.h",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "558fd8cbba3dfa182cfaa40214f56a485add3e5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "827f0cea_488b9d1b",
+        "filename": "slicer/export/slicer/common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1052399
+      },
+      "writtenOn": "2018-09-12T22:27:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "985d9f5d_9980d348",
+      "revId": "558fd8cbba3dfa182cfaa40214f56a485add3e5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
