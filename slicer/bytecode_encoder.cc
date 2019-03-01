@@ -428,8 +428,8 @@ bool BytecodeEncoder::Visit(Bytecode* bytecode) {
       SLICER_FATAL("Unexpected format: 0x%02x", format);
   }
 
-  SLICER_CHECK(bytecode_.size() - buff_offset == 2 * GetWidthFromOpcode(opcode));
-  offset_ += GetWidthFromOpcode(opcode);
+  SLICER_CHECK(bytecode_.size() - buff_offset == 2 * GetWidthFromFormat(format));
+  offset_ += GetWidthFromFormat(format);
   return true;
 }
 

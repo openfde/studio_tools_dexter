@@ -24,7 +24,6 @@ namespace dex {
 
 Opcode OpcodeFromBytecode(u2 bytecode) {
   Opcode opcode = Opcode(bytecode & 0xff);
-  SLICER_CHECK(opcode != OP_UNUSED_FF);
   return opcode;
 }
 
@@ -69,7 +68,7 @@ static constexpr std::array<InstructionIndexType, kNumPackedOpcodes>
     kIndexFieldRef,     kIndexFieldRef,     kIndexFieldRef,
     kIndexFieldRef,     kIndexFieldRef,     kIndexMethodRef,
     kIndexMethodRef,    kIndexMethodRef,    kIndexMethodRef,
-    kIndexMethodRef,    kIndexUnknown,      kIndexMethodRef,
+    kIndexMethodRef,    kIndexNone,         kIndexMethodRef,
     kIndexMethodRef,    kIndexMethodRef,    kIndexMethodRef,
     kIndexMethodRef,    kIndexUnknown,      kIndexUnknown,
     kIndexNone,         kIndexNone,         kIndexNone,
@@ -106,42 +105,44 @@ static constexpr std::array<InstructionIndexType, kNumPackedOpcodes>
     kIndexNone,         kIndexNone,         kIndexNone,
     kIndexNone,         kIndexNone,         kIndexNone,
     kIndexNone,         kIndexNone,         kIndexNone,
-    kIndexNone,         kIndexNone,         kIndexFieldRef,
-    kIndexFieldRef,     kIndexFieldRef,     kIndexFieldRef,
-    kIndexFieldRef,     kIndexFieldRef,     kIndexFieldRef,
-    kIndexFieldRef,     kIndexFieldRef,     kIndexUnknown,
-    kIndexVaries,       kIndexInlineMethod, kIndexInlineMethod,
-    kIndexMethodRef,    kIndexNone,         kIndexFieldOffset,
+    kIndexNone,         kIndexNone,         kIndexFieldOffset,
     kIndexFieldOffset,  kIndexFieldOffset,  kIndexFieldOffset,
-    kIndexFieldOffset,  kIndexFieldOffset,  kIndexVtableOffset,
-    kIndexVtableOffset, kIndexVtableOffset, kIndexVtableOffset,
-    kIndexFieldRef,     kIndexFieldRef,     kIndexFieldRef,
-    kIndexUnknown,
+    kIndexFieldOffset,  kIndexFieldOffset, kIndexVtableOffset,
+    kIndexVtableOffset,  kIndexFieldOffset,  kIndexFieldOffset,
+    kIndexFieldOffset,  kIndexFieldOffset,  kIndexFieldOffset,
+    kIndexFieldOffset,  kIndexFieldOffset,  kIndexFieldOffset,
+    kIndexUnknown,      kIndexUnknown,      kIndexUnknown,
+    kIndexUnknown,      kIndexUnknown,      kIndexUnknown,
+    kIndexUnknown, kIndexMethodAndProtoRef, kIndexMethodAndProtoRef,
+    kIndexCallSiteRef,  kIndexCallSiteRef,  kIndexMethodHandleRef,
+    kIndexProtoRef,
 };
 
 InstructionIndexType GetIndexTypeFromOpcode(Opcode opcode) {
   return gInstructionIndexTypeTable[opcode];
 }
 
-// Table that maps each opcode to the full width of instructions that
-// use that opcode, in (16-bit) code units. Unimplemented opcodes as
-// well as the "breakpoint" opcode have a width of zero.
-static constexpr std::array<u1, kNumPackedOpcodes> gInstructionWidthTable = {
-  1, 1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 3, 2, 2, 3,
-  5, 2, 2, 3, 2, 1, 1, 2, 2, 1, 2, 2, 3, 3, 3, 1, 1, 2, 3, 3, 3, 2, 2, 2,
-  2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2,
-  2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
-  2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 0, 3, 3, 3, 3,
-  3, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
-  2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2,
-  2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 2, 3, 3,
-  3, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 2, 2, 2, 0,
-};
-
-size_t GetWidthFromOpcode(Opcode opcode) {
-  return gInstructionWidthTable[opcode];
+size_t GetWidthFromFormat(InstructionFormat format) {
+  if (format >= InstructionFormat::kFmt10x &&
+      format <= InstructionFormat::kFmt10t) {
+    return 1;
+  }
+  if (format >= InstructionFormat::kFmt20t &&
+      format <= InstructionFormat::kFmt22cs) {
+    return 2;
+  }
+  if (format >= InstructionFormat::kFmt30t &&
+      format <= InstructionFormat::kFmt3rmi) {
+    return 3;
+  }
+  if (format >= InstructionFormat::kFmt45cc &&
+      format <= InstructionFormat::kFmt4rcc) {
+    return 4;
+  }
+  if (format == InstructionFormat::kFmt51l) {
+    return 5;
+  }
+  return -1;
 }
 
 size_t GetWidthFromBytecode(const u2* bytecode) {
@@ -156,7 +157,8 @@ size_t GetWidthFromBytecode(const u2* bytecode) {
     // The plus 1 is to round up for odd size and width.
     width = 4 + (elemWidth * len + 1) / 2;
   } else {
-    width = GetWidthFromOpcode(OpcodeFromBytecode(bytecode[0]));
+    width = GetWidthFromFormat(
+        GetFormatFromOpcode(OpcodeFromBytecode(bytecode[0])));
   }
   return width;
 }
@@ -278,7 +280,7 @@ static constexpr std::array<OpcodeFlags, kNumPackedOpcodes> gOpcodeFlagsTable = 
   /* INVOKE_DIRECT              */ kInstrCanContinue|kInstrCanThrow|kInstrInvoke,
   /* INVOKE_STATIC              */ kInstrCanContinue|kInstrCanThrow|kInstrInvoke,
   /* INVOKE_INTERFACE           */ kInstrCanContinue|kInstrCanThrow|kInstrInvoke,
-  /* UNUSED_73                  */ 0,
+  /* RETURN_VOID_NO_BARRIER     */ kInstrCanReturn,
   /* INVOKE_VIRTUAL_RANGE       */ kInstrCanContinue|kInstrCanThrow|kInstrInvoke,
   /* INVOKE_SUPER_RANGE         */ kInstrCanContinue|kInstrCanThrow|kInstrInvoke,
   /* INVOKE_DIRECT_RANGE        */ kInstrCanContinue|kInstrCanThrow|kInstrInvoke,
@@ -390,21 +392,6 @@ static constexpr std::array<OpcodeFlags, kNumPackedOpcodes> gOpcodeFlagsTable = 
   /* SHL_INT_LIT8               */ kInstrCanContinue,
   /* SHR_INT_LIT8               */ kInstrCanContinue,
   /* USHR_INT_LIT8              */ kInstrCanContinue,
-  /* IGET_VOLATILE              */ kInstrCanContinue|kInstrCanThrow,
-  /* IPUT_VOLATILE              */ kInstrCanContinue|kInstrCanThrow,
-  /* SGET_VOLATILE              */ kInstrCanContinue|kInstrCanThrow,
-  /* SPUT_VOLATILE              */ kInstrCanContinue|kInstrCanThrow,
-  /* IGET_OBJECT_VOLATILE       */ kInstrCanContinue|kInstrCanThrow,
-  /* IGET_WIDE_VOLATILE         */ kInstrCanContinue|kInstrCanThrow|kInstrWideRegA,
-  /* IPUT_WIDE_VOLATILE         */ kInstrCanContinue|kInstrCanThrow|kInstrWideRegA,
-  /* SGET_WIDE_VOLATILE         */ kInstrCanContinue|kInstrCanThrow|kInstrWideRegA,
-  /* SPUT_WIDE_VOLATILE         */ kInstrCanContinue|kInstrCanThrow|kInstrWideRegA,
-  /* BREAKPOINT                 */ 0,
-  /* THROW_VERIFICATION_ERROR   */ kInstrCanThrow,
-  /* EXECUTE_INLINE             */ kInstrCanContinue|kInstrCanThrow,
-  /* EXECUTE_INLINE_RANGE       */ kInstrCanContinue|kInstrCanThrow,
-  /* INVOKE_OBJECT_INIT_RANGE   */ kInstrCanContinue|kInstrCanThrow|kInstrInvoke,
-  /* RETURN_VOID_BARRIER        */ kInstrCanReturn,
   /* IGET_QUICK                 */ kInstrCanContinue|kInstrCanThrow,
   /* IGET_WIDE_QUICK            */ kInstrCanContinue|kInstrCanThrow|kInstrWideRegA,
   /* IGET_OBJECT_QUICK          */ kInstrCanContinue|kInstrCanThrow,
@@ -412,54 +399,80 @@ static constexpr std::array<OpcodeFlags, kNumPackedOpcodes> gOpcodeFlagsTable = 
   /* IPUT_WIDE_QUICK            */ kInstrCanContinue|kInstrCanThrow|kInstrWideRegA,
   /* IPUT_OBJECT_QUICK          */ kInstrCanContinue|kInstrCanThrow,
   /* INVOKE_VIRTUAL_QUICK       */ kInstrCanContinue|kInstrCanThrow|kInstrInvoke,
-  /* INVOKE_VIRTUAL_QUICK_RANGE */ kInstrCanContinue|kInstrCanThrow|kInstrInvoke,
-  /* INVOKE_SUPER_QUICK         */ kInstrCanContinue|kInstrCanThrow|kInstrInvoke,
-  /* INVOKE_SUPER_QUICK_RANGE   */ kInstrCanContinue|kInstrCanThrow|kInstrInvoke,
-  /* IPUT_OBJECT_VOLATILE       */ kInstrCanContinue|kInstrCanThrow,
-  /* SGET_OBJECT_VOLATILE       */ kInstrCanContinue|kInstrCanThrow,
-  /* SPUT_OBJECT_VOLATILE       */ kInstrCanContinue|kInstrCanThrow,
-  /* UNUSED_FF                  */ 0,
+  /* INVOKE_VIRTUAL_RANGE_QUICK */ kInstrCanContinue|kInstrCanThrow|kInstrInvoke,
+  /* IPUT_BOOLEAN_QUICK         */ kInstrCanContinue|kInstrCanThrow,
+  /* IPUT_BYTE_QUICK            */ kInstrCanContinue|kInstrCanThrow,
+  /* IPUT_CHAR_QUICK            */ kInstrCanContinue|kInstrCanThrow,
+  /* IPUT_SHORT_QUICK           */ kInstrCanContinue|kInstrCanThrow,
+  /* IGET_BOOLEAN_QUICK         */ kInstrCanContinue|kInstrCanThrow,
+  /* IGET_BYTE_QUICK            */ kInstrCanContinue|kInstrCanThrow,
+  /* IGET_CHAR_QUICK            */ kInstrCanContinue|kInstrCanThrow,
+  /* IGET_SHORT_QUICK           */ kInstrCanContinue|kInstrCanThrow,
+  /* UNUSED_F3                  */ 0,
+  /* UNUSED_F4                  */ 0,
+  /* UNUSED_F5                  */ 0,
+  /* UNUSED_F6                  */ 0,
+  /* UNUSED_F7                  */ 0,
+  /* UNUSED_F8                  */ 0,
+  /* UNUSED_F9                  */ 0,
+  /* INVOKE_POLYMORPHIC         */ kInstrCanContinue|kInstrCanThrow|kInstrInvoke,
+  /* INVOKE_POLYMORPHIC_RANGE   */ kInstrCanContinue|kInstrCanThrow|kInstrInvoke,
+  /* INVOKE_CUSTOM              */ kInstrCanContinue|kInstrCanThrow,
+  /* INVOKE_CUSTOM_RANGE        */ kInstrCanContinue|kInstrCanThrow,
+  /* CONST_METHOD_HANDLE        */ kInstrCanContinue|kInstrCanThrow,
+  /* CONST_METHOD_TYPE          */ kInstrCanContinue|kInstrCanThrow,
 };
 
 // Table that maps each opcode to the instruction format
 static constexpr std::array<InstructionFormat, kNumPackedOpcodes> gInstructionFormatTable = {
-  kFmt10x,  kFmt12x,  kFmt22x,  kFmt32x,  kFmt12x,  kFmt22x,  kFmt32x,
-  kFmt12x,  kFmt22x,  kFmt32x,  kFmt11x,  kFmt11x,  kFmt11x,  kFmt11x,
-  kFmt10x,  kFmt11x,  kFmt11x,  kFmt11x,  kFmt11n,  kFmt21s,  kFmt31i,
-  kFmt21h,  kFmt21s,  kFmt31i,  kFmt51l,  kFmt21h,  kFmt21c,  kFmt31c,
-  kFmt21c,  kFmt11x,  kFmt11x,  kFmt21c,  kFmt22c,  kFmt12x,  kFmt21c,
-  kFmt22c,  kFmt35c,  kFmt3rc,  kFmt31t,  kFmt11x,  kFmt10t,  kFmt20t,
-  kFmt30t,  kFmt31t,  kFmt31t,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,
-  kFmt23x,  kFmt22t,  kFmt22t,  kFmt22t,  kFmt22t,  kFmt22t,  kFmt22t,
-  kFmt21t,  kFmt21t,  kFmt21t,  kFmt21t,  kFmt21t,  kFmt21t,  kFmt00x,
-  kFmt00x,  kFmt00x,  kFmt00x,  kFmt00x,  kFmt00x,  kFmt23x,  kFmt23x,
-  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,
-  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt22c,  kFmt22c,
-  kFmt22c,  kFmt22c,  kFmt22c,  kFmt22c,  kFmt22c,  kFmt22c,  kFmt22c,
-  kFmt22c,  kFmt22c,  kFmt22c,  kFmt22c,  kFmt22c,  kFmt21c,  kFmt21c,
-  kFmt21c,  kFmt21c,  kFmt21c,  kFmt21c,  kFmt21c,  kFmt21c,  kFmt21c,
-  kFmt21c,  kFmt21c,  kFmt21c,  kFmt21c,  kFmt21c,  kFmt35c,  kFmt35c,
-  kFmt35c,  kFmt35c,  kFmt35c,  kFmt00x,  kFmt3rc,  kFmt3rc,  kFmt3rc,
-  kFmt3rc,  kFmt3rc,  kFmt00x,  kFmt00x,  kFmt12x,  kFmt12x,  kFmt12x,
-  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,
-  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,
-  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt23x,  kFmt23x,  kFmt23x,
-  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,
-  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,
-  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,
-  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,
-  kFmt23x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,
-  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,
-  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,
-  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,
-  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt22s,  kFmt22s,
-  kFmt22s,  kFmt22s,  kFmt22s,  kFmt22s,  kFmt22s,  kFmt22s,  kFmt22b,
-  kFmt22b,  kFmt22b,  kFmt22b,  kFmt22b,  kFmt22b,  kFmt22b,  kFmt22b,
-  kFmt22b,  kFmt22b,  kFmt22b,  kFmt22c,  kFmt22c,  kFmt21c,  kFmt21c,
-  kFmt22c,  kFmt22c,  kFmt22c,  kFmt21c,  kFmt21c,  kFmt00x,  kFmt20bc,
-  kFmt35mi, kFmt3rmi, kFmt35c,  kFmt10x,  kFmt22cs, kFmt22cs, kFmt22cs,
-  kFmt22cs, kFmt22cs, kFmt22cs, kFmt35ms, kFmt3rms, kFmt35ms, kFmt3rms,
-  kFmt22c,  kFmt21c,  kFmt21c,  kFmt00x,
+  // 0x00-0x0F
+  kFmt10x,  kFmt12x,  kFmt22x,  kFmt32x,  kFmt12x,  kFmt22x,  kFmt32x,  kFmt12x,
+  kFmt22x,  kFmt32x,  kFmt11x,  kFmt11x,  kFmt11x,  kFmt11x,  kFmt10x,  kFmt11x,
+  // 0x10-0x1F
+  kFmt11x,  kFmt11x,  kFmt11n,  kFmt21s,  kFmt31i,  kFmt21h,  kFmt21s,  kFmt31i,
+  kFmt51l,  kFmt21h,  kFmt21c,  kFmt31c,  kFmt21c,  kFmt11x,  kFmt11x,  kFmt21c,
+  // 0x20-0x2F
+  kFmt22c,  kFmt12x,  kFmt21c,  kFmt22c,  kFmt35c,  kFmt3rc,  kFmt31t,  kFmt11x,
+  kFmt10t,  kFmt20t,  kFmt30t,  kFmt31t,  kFmt31t,  kFmt23x,  kFmt23x,  kFmt23x,
+  // 0x30-0x3F
+  kFmt23x,  kFmt23x,  kFmt22t,  kFmt22t,  kFmt22t,  kFmt22t,  kFmt22t,  kFmt22t,
+  kFmt21t,  kFmt21t,  kFmt21t,  kFmt21t,  kFmt21t,  kFmt21t,  kFmt10x,  kFmt10x,
+  // 0x40-0x4F
+  kFmt10x,  kFmt10x,  kFmt10x,  kFmt10x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,
+  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,
+  // 0x50-0x5F
+  kFmt23x,  kFmt23x,  kFmt22c,  kFmt22c,  kFmt22c,  kFmt22c,  kFmt22c,  kFmt22c,
+  kFmt22c,  kFmt22c,  kFmt22c,  kFmt22c,  kFmt22c,  kFmt22c,  kFmt22c,  kFmt22c,
+  // 0x60-0x6F
+  kFmt21c,  kFmt21c,  kFmt21c,  kFmt21c,  kFmt21c,  kFmt21c,  kFmt21c,  kFmt21c,
+  kFmt21c,  kFmt21c,  kFmt21c,  kFmt21c,  kFmt21c,  kFmt21c,  kFmt35c,  kFmt35c,
+  // 0x70-0x7F
+  kFmt35c,  kFmt35c,  kFmt35c,  kFmt10x,  kFmt3rc,  kFmt3rc,  kFmt3rc,  kFmt3rc,
+  kFmt3rc,  kFmt10x,  kFmt10x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,
+  // 0x80-0x8F
+  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,
+  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,
+  // 0x90-0x9F
+  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,
+  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,
+  // 0xA0-0xAF
+  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,
+  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,  kFmt23x,
+  // 0xB0-0xBF
+  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,
+  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,
+  // 0xC0-0xCF
+  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,
+  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,  kFmt12x,
+  // 0xD0-0xDF
+  kFmt22s,  kFmt22s,  kFmt22s,  kFmt22s,  kFmt22s,  kFmt22s,  kFmt22s,  kFmt22s,
+  kFmt22b,  kFmt22b,  kFmt22b,  kFmt22b,  kFmt22b,  kFmt22b,  kFmt22b,  kFmt22b,
+  // 0xE0-0xEF
+  kFmt22b,  kFmt22b,  kFmt22b,  kFmt22c,  kFmt22c,  kFmt21c,  kFmt21c,  kFmt22c,
+  kFmt22c,  kFmt35c,  kFmt3rc,  kFmt22c,  kFmt22c,  kFmt22c,  kFmt22c,  kFmt22c,
+  // 0xF0-0xFF
+  kFmt22c,  kFmt22c,  kFmt22c,  kFmt10x,  kFmt10x,  kFmt10x,  kFmt10x,  kFmt10x,
+  kFmt10x,  kFmt10x,  kFmt45cc, kFmt4rcc, kFmt35c,  kFmt3rc,  kFmt21c,  kFmt21c,
 };
 
 InstructionFormat GetFormatFromOpcode(Opcode opcode) {
@@ -587,7 +600,7 @@ static constexpr std::array<const char*, kNumPackedOpcodes> gOpcodeNames = {
   "invoke-direct",
   "invoke-static",
   "invoke-interface",
-  "unused-73",
+  "return-void-no-barrier",
   "invoke-virtual/range",
   "invoke-super/range",
   "invoke-direct/range",
@@ -699,35 +712,35 @@ static constexpr std::array<const char*, kNumPackedOpcodes> gOpcodeNames = {
   "shl-int/lit8",
   "shr-int/lit8",
   "ushr-int/lit8",
-  "+iget-volatile",
-  "+iput-volatile",
-  "+sget-volatile",
-  "+sput-volatile",
-  "+iget-object-volatile",
-  "+iget-wide-volatile",
-  "+iput-wide-volatile",
-  "+sget-wide-volatile",
-  "+sput-wide-volatile",
-  "^breakpoint",
-  "^throw-verification-error",
-  "+execute-inline",
-  "+execute-inline/range",
-  "+invoke-object-init/range",
-  "+return-void-barrier",
-  "+iget-quick",
-  "+iget-wide-quick",
-  "+iget-object-quick",
-  "+iput-quick",
-  "+iput-wide-quick",
-  "+iput-object-quick",
-  "+invoke-virtual-quick",
-  "+invoke-virtual-quick/range",
-  "+invoke-super-quick",
-  "+invoke-super-quick/range",
-  "+iput-object-volatile",
-  "+sget-object-volatile",
-  "+sput-object-volatile",
-  "unused-ff",
+  "iget-quick",
+  "iget-wide-quick",
+  "iget-object-quick",
+  "iput-quick",
+  "iput-wide-quick",
+  "iput-object-quick",
+  "invoke-virtual-quick",
+  "invoke-virtual/range-quick",
+  "iput-boolean-quick",
+  "iput-byte-quick",
+  "iput-char-quick",
+  "iput-short-quick",
+  "iget-boolean-quick",
+  "iget-byte-quick",
+  "iget-char-quick",
+  "iget-short-quick",
+  "unused-f3",
+  "unused-f4",
+  "unused-f5",
+  "unused-f6",
+  "unused-f7",
+  "unused-f8",
+  "unused-f9",
+  "invoke-polymorphic",
+  "invoke-polymorphic/range",
+  "invoke-custom",
+  "invoke-custom/range",
+  "const-method-handle",
+  "const-method-type",
 };
 
 const char* GetOpcodeName(Opcode opcode) { return gOpcodeNames[opcode]; }
@@ -883,12 +896,33 @@ Instruction DecodeInstruction(const u2* bytecode) {
       dec.vB = bytecode[1];
       dec.vC = bytecode[2];
       break;
-    case kFmt51l:  // op vAA, #+BBBBBBBBBBBBBBBB
+    case kFmt45cc: {
+      // AG op BBBB FEDC HHHH
+      dec.vA = InstB(inst);  // This is labelled A in the spec.
+      dec.vB = bytecode[1];  // vB meth@BBBB
+
+      u2 regList = bytecode[2];
+      dec.vC = regList & 0xf;
+      dec.arg[0] = (regList >> 4) & 0xf;  // vD
+      dec.arg[1] = (regList >> 8) & 0xf;  // vE
+      dec.arg[2] = (regList >> 12);       // vF
+      dec.arg[3] = InstA(inst);           // vG
+      dec.arg[4] = bytecode[3];           // vH proto@HHHH
+    } break;
+    case kFmt4rcc: {
+      // AA op BBBB CCCC HHHH
+      dec.vA = InstAA(inst);
+      dec.vB = bytecode[1];
+      dec.vC = bytecode[2];
+      dec.arg[4] = bytecode[3];  // vH proto@HHHH
+    } break;
+    case kFmt51l:   // op vAA, #+BBBBBBBBBBBBBBBB
       dec.vA = InstAA(inst);
       dec.vB_wide = FetchU8(bytecode + 1);
       break;
     default:
-      SLICER_FATAL("Can't decode unexpected format 0x%02x", format);
+      SLICER_FATAL("Can't decode unexpected format 0x%02x (op=0x%02x)", format,
+                   opcode);
   }
 
   return dec;

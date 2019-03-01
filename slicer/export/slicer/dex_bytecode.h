@@ -152,7 +152,7 @@ enum Opcode : u1 {
   OP_INVOKE_DIRECT = 0x70,
   OP_INVOKE_STATIC = 0x71,
   OP_INVOKE_INTERFACE = 0x72,
-  OP_UNUSED_73 = 0x73,
+  OP_RETURN_VOID_NO_BARRIER = 0x73,
   OP_INVOKE_VIRTUAL_RANGE = 0x74,
   OP_INVOKE_SUPER_RANGE = 0x75,
   OP_INVOKE_DIRECT_RANGE = 0x76,
@@ -264,35 +264,35 @@ enum Opcode : u1 {
   OP_SHL_INT_LIT8 = 0xe0,
   OP_SHR_INT_LIT8 = 0xe1,
   OP_USHR_INT_LIT8 = 0xe2,
-  OP_IGET_VOLATILE = 0xe3,
-  OP_IPUT_VOLATILE = 0xe4,
-  OP_SGET_VOLATILE = 0xe5,
-  OP_SPUT_VOLATILE = 0xe6,
-  OP_IGET_OBJECT_VOLATILE = 0xe7,
-  OP_IGET_WIDE_VOLATILE = 0xe8,
-  OP_IPUT_WIDE_VOLATILE = 0xe9,
-  OP_SGET_WIDE_VOLATILE = 0xea,
-  OP_SPUT_WIDE_VOLATILE = 0xeb,
-  OP_BREAKPOINT = 0xec,
-  OP_THROW_VERIFICATION_ERROR = 0xed,
-  OP_EXECUTE_INLINE = 0xee,
-  OP_EXECUTE_INLINE_RANGE = 0xef,
-  OP_INVOKE_OBJECT_INIT_RANGE = 0xf0,
-  OP_RETURN_VOID_BARRIER = 0xf1,
-  OP_IGET_QUICK = 0xf2,
-  OP_IGET_WIDE_QUICK = 0xf3,
-  OP_IGET_OBJECT_QUICK = 0xf4,
-  OP_IPUT_QUICK = 0xf5,
-  OP_IPUT_WIDE_QUICK = 0xf6,
-  OP_IPUT_OBJECT_QUICK = 0xf7,
-  OP_INVOKE_VIRTUAL_QUICK = 0xf8,
-  OP_INVOKE_VIRTUAL_QUICK_RANGE = 0xf9,
-  OP_INVOKE_SUPER_QUICK = 0xfa,
-  OP_INVOKE_SUPER_QUICK_RANGE = 0xfb,
-  OP_IPUT_OBJECT_VOLATILE = 0xfc,
-  OP_SGET_OBJECT_VOLATILE = 0xfd,
-  OP_SPUT_OBJECT_VOLATILE = 0xfe,
-  OP_UNUSED_FF = 0xff,
+  OP_IGET_QUICK = 0xe3,
+  OP_IGET_WIDE_QUICK = 0xe4,
+  OP_IGET_OBJECT_QUICK = 0xe5,
+  OP_IPUT_QUICK = 0xe6,
+  OP_IPUT_WIDE_QUICK = 0xe7,
+  OP_IPUT_OBJECT_QUICK = 0xe8,
+  OP_INVOKE_VIRTUAL_QUICK = 0xe9,
+  OP_INVOKE_VIRTUAL_RANGE_QUICK = 0xea,
+  OP_IPUT_BOOLEAN_QUICK = 0xeb,
+  OP_IPUT_BYTE_QUICK = 0xec,
+  OP_IPUT_CHAR_QUICK = 0xed,
+  OP_IPUT_SHORT_QUICK = 0xee,
+  OP_IGET_BOOLEAN_QUICK = 0xef,
+  OP_IGET_BYTE_QUICK = 0xf0,
+  OP_IGET_CHAR_QUICK = 0xf1,
+  OP_IGET_SHORT_QUICK = 0xf2,
+  OP_UNUSED_F3 = 0xf3,
+  OP_UNUSED_F4 = 0xf4,
+  OP_UNUSED_F5 = 0xf5,
+  OP_UNUSED_F6 = 0xf6,
+  OP_UNUSED_F7 = 0xf7,
+  OP_UNUSED_F8 = 0xf8,
+  OP_UNUSED_F9 = 0xf9,
+  OP_INVOKE_POLYMORPHIC = 0xfa,
+  OP_INVOKE_POLYMORPHIC_RANGE = 0xfb,
+  OP_INVOKE_CUSTOM = 0xfc,
+  OP_INVOKE_CUSTOM_RANGE = 0xfd,
+  OP_CONST_METHOD_HANDLE = 0xfe,
+  OP_CONST_METHOD_TYPE = 0xff,
 };
 
 // Instruction formats associated with Dalvik opcodes
@@ -303,8 +303,8 @@ enum InstructionFormat : u1 {
   kFmt11n,      // op vA, #+B
   kFmt11x,      // op vAA
   kFmt10t,      // op +AA
-  kFmt20bc,     // [opt] op AA, thing@BBBB
   kFmt20t,      // op +AAAA
+  kFmt20bc,     // [opt] op AA, thing@BBBB
   kFmt22x,      // op vAA, vBBBB
   kFmt21t,      // op vAA, +BBBB
   kFmt21s,      // op vAA, #+BBBB
@@ -325,9 +325,11 @@ enum InstructionFormat : u1 {
   kFmt35ms,     // [opt] invoke-virtual+super
   kFmt3rc,      // op {vCCCC .. v(CCCC+AA-1)}, thing@BBBB
   kFmt3rms,     // [opt] invoke-virtual+super/range
-  kFmt51l,      // op vAA, #+BBBBBBBBBBBBBBBB
   kFmt35mi,     // [opt] inline invoke
   kFmt3rmi,     // [opt] inline invoke/range
+  kFmt45cc,     // op {vC, vD, vE, vF, vG}, meth@BBBB, proto@HHHH
+  kFmt4rcc,     // op {VCCCC .. v(CCCC+AA-1)}, meth@BBBB, proto@HHHH
+  kFmt51l,      // op vAA, #+BBBBBBBBBBBBBBBB
 };
 
 using OpcodeFlags = u4;
@@ -348,15 +350,19 @@ enum : OpcodeFlags {
 // formats include such an indexed reference (e.g., 21c and 35c).
 enum InstructionIndexType : u1 {
   kIndexUnknown = 0,
-  kIndexNone,          // has no index
-  kIndexVaries,        // "It depends." Used for throw-verification-error
-  kIndexTypeRef,       // type reference index
-  kIndexStringRef,     // string reference index
-  kIndexMethodRef,     // method reference index
-  kIndexFieldRef,      // field reference index
-  kIndexInlineMethod,  // inline method index (for inline linked methods)
-  kIndexVtableOffset,  // vtable offset (for static linked methods)
-  kIndexFieldOffset    // field offset (for static linked fields)
+  kIndexNone,               // has no index
+  kIndexVaries,             // "It depends." Used for throw-verification-error
+  kIndexTypeRef,            // type reference index
+  kIndexStringRef,          // string reference index
+  kIndexMethodRef,          // method reference index
+  kIndexFieldRef,           // field reference index
+  kIndexInlineMethod,       // inline method index (for inline linked methods)
+  kIndexVtableOffset,       // vtable offset (for static linked methods)
+  kIndexFieldOffset,        // field offset (for static linked fields)
+  kIndexMethodAndProtoRef,  // method index and proto index
+  kIndexCallSiteRef,        // call site index
+  kIndexMethodHandleRef,    // constant method handle reference index
+  kIndexProtoRef,           // constant prototype reference index
 };
 
 // Holds the contents of a decoded instruction.
@@ -407,8 +413,8 @@ InstructionFormat GetFormatFromOpcode(Opcode opcode);
 // Returns the flags for the specified opcode
 OpcodeFlags GetFlagsFromOpcode(Opcode opcode);
 
-// Returns the instruction width for the specified opcode
-size_t GetWidthFromOpcode(Opcode opcode);
+// Returns the instruction width for the specified opcode format
+size_t GetWidthFromFormat(InstructionFormat format);
 
 // Return the width of the specified instruction, or 0 if not defined.  Also
 // works for special OP_NOP entries, including switch statement data tables
