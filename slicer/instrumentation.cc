@@ -67,7 +67,7 @@ bool EntryHook::Apply(lir::CodeIr* code_ir) {
 
   // invoke hook bytecode
   auto hook_invoke = code_ir->Alloc<lir::Bytecode>();
-  hook_invoke->opcode = dex::OP_INVOKE_STATIC_RANGE;
+  hook_invoke->opcode = dex::INVOKE_STATIC_RANGE;
   hook_invoke->operands.push_back(args);
   hook_invoke->operands.push_back(hook_method);
 
@@ -117,29 +117,29 @@ bool ExitHook::Apply(lir::CodeIr* code_ir) {
       continue;
     }
 
-    dex::Opcode move_result_opcode = dex::OP_NOP;
+    dex::Opcode move_result_opcode = dex::NOP;
     dex::u4 reg = 0;
     int reg_count = 0;
 
     switch (bytecode->opcode) {
-      case dex::OP_RETURN_VOID:
+      case dex::RETURN_VOID:
         SLICER_CHECK(return_void);
         break;
-      case dex::OP_RETURN:
+      case dex::RETURN:
         SLICER_CHECK(!return_void);
-        move_result_opcode = dex::OP_MOVE_RESULT;
+        move_result_opcode = dex::MOVE_RESULT;
         reg = bytecode->CastOperand<lir::VReg>(0)->reg;
         reg_count = 1;
         break;
-      case dex::OP_RETURN_OBJECT:
+      case dex::RETURN_OBJECT:
         SLICER_CHECK(!return_void);
-        move_result_opcode = dex::OP_MOVE_RESULT_OBJECT;
+        move_result_opcode = dex::MOVE_RESULT_OBJECT;
         reg = bytecode->CastOperand<lir::VReg>(0)->reg;
         reg_count = 1;
         break;
-      case dex::OP_RETURN_WIDE:
+      case dex::RETURN_WIDE:
         SLICER_CHECK(!return_void);
-        move_result_opcode = dex::OP_MOVE_RESULT_WIDE;
+        move_result_opcode = dex::MOVE_RESULT_WIDE;
         reg = bytecode->CastOperand<lir::VRegPair>(0)->base_reg;
         reg_count = 2;
         break;
@@ -151,7 +151,7 @@ bool ExitHook::Apply(lir::CodeIr* code_ir) {
     // invoke hook bytecode
     auto args = code_ir->Alloc<lir::VRegRange>(reg, reg_count);
     auto hook_invoke = code_ir->Alloc<lir::Bytecode>();
-    hook_invoke->opcode = dex::OP_INVOKE_STATIC_RANGE;
+    hook_invoke->opcode = dex::INVOKE_STATIC_RANGE;
     hook_invoke->operands.push_back(args);
     hook_invoke->operands.push_back(hook_method);
     code_ir->instructions.InsertBefore(bytecode, hook_invoke);
@@ -163,7 +163,7 @@ bool ExitHook::Apply(lir::CodeIr* code_ir) {
     //   a new LIR node, but it's also fragile: we need to be
     //   very careful about mutating shared nodes.
     //
-    if (move_result_opcode != dex::OP_NOP) {
+    if (move_result_opcode != dex::NOP) {
       auto move_result = code_ir->Alloc<lir::Bytecode>();
       move_result->opcode = move_result_opcode;
       move_result->operands.push_back(bytecode->operands[0]);
@@ -187,7 +187,7 @@ bool DetourHook::Apply(lir::CodeIr* code_ir) {
     }
 
     dex::Opcode new_call_opcode = GetNewOpcode(bytecode->opcode);
-    if (new_call_opcode == dex::OP_NOP) {
+    if (new_call_opcode == dex::NOP) {
       continue;
     }
 
@@ -230,25 +230,25 @@ bool DetourHook::Apply(lir::CodeIr* code_ir) {
 
 dex::Opcode DetourVirtualInvoke::GetNewOpcode(dex::Opcode opcode) {
   switch (opcode) {
-    case dex::OP_INVOKE_VIRTUAL:
-      return dex::OP_INVOKE_STATIC;
-    case dex::OP_INVOKE_VIRTUAL_RANGE:
-      return dex::OP_INVOKE_STATIC_RANGE;
+    case dex::INVOKE_VIRTUAL:
+      return dex::INVOKE_STATIC;
+    case dex::INVOKE_VIRTUAL_RANGE:
+      return dex::INVOKE_STATIC_RANGE;
     default:
       // skip instruction ...
-      return dex::OP_NOP;
+      return dex::NOP;
   }
 }
 
 dex::Opcode DetourInterfaceInvoke::GetNewOpcode(dex::Opcode opcode) {
   switch (opcode) {
-    case dex::OP_INVOKE_INTERFACE:
-      return dex::OP_INVOKE_STATIC;
-    case dex::OP_INVOKE_INTERFACE_RANGE:
-      return dex::OP_INVOKE_STATIC_RANGE;
+    case dex::INVOKE_INTERFACE:
+      return dex::INVOKE_STATIC;
+    case dex::INVOKE_INTERFACE_RANGE:
+      return dex::INVOKE_STATIC_RANGE;
     default:
       // skip instruction ...
-      return dex::OP_NOP;
+      return dex::NOP;
   }
 }
 
@@ -365,19 +365,19 @@ void AllocateScratchRegs::ShiftParams(lir::CodeIr* code_ir) {
     auto move = code_ir->Alloc<lir::Bytecode>();
     switch (type->GetCategory()) {
       case ir::Type::Category::Reference:
-        move->opcode = dex::OP_MOVE_OBJECT_16;
+        move->opcode = dex::MOVE_OBJECT_16;
         move->operands.push_back(code_ir->Alloc<lir::VReg>(reg - shift));
         move->operands.push_back(code_ir->Alloc<lir::VReg>(reg));
         reg += 1;
         break;
       case ir::Type::Category::Scalar:
-        move->opcode = dex::OP_MOVE_16;
+        move->opcode = dex::MOVE_16;
         move->operands.push_back(code_ir->Alloc<lir::VReg>(reg - shift));
         move->operands.push_back(code_ir->Alloc<lir::VReg>(reg));
         reg += 1;
         break;
       case ir::Type::Category::WideScalar:
-        move->opcode = dex::OP_MOVE_WIDE_16;
+        move->opcode = dex::MOVE_WIDE_16;
         move->operands.push_back(code_ir->Alloc<lir::VRegPair>(reg - shift));
         move->operands.push_back(code_ir->Alloc<lir::VRegPair>(reg));
         reg += 2;

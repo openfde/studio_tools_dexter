@@ -298,7 +298,7 @@ inline IndexedOperand* CastOperand<IndexedOperand>(Operand* op) {
 }  // namespace detail
 
 struct Bytecode : public Instruction {
-  dex::Opcode opcode = dex::OP_NOP;
+  dex::Opcode opcode = dex::NOP;
   std::vector<Operand*> operands;
 
   template<class T>

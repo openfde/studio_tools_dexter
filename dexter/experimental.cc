@@ -70,19 +70,19 @@ void StressWrapInvoke(std::shared_ptr<ir::DexFile> dex_ir) {
         continue;
       }
 
-      dex::Opcode new_call_opcode = dex::OP_NOP;
+      dex::Opcode new_call_opcode = dex::NOP;
       switch (bytecode->opcode) {
-        case dex::OP_INVOKE_VIRTUAL:
-          new_call_opcode = dex::OP_INVOKE_STATIC;
+        case dex::INVOKE_VIRTUAL:
+          new_call_opcode = dex::INVOKE_STATIC;
           break;
-        case dex::OP_INVOKE_VIRTUAL_RANGE:
-          new_call_opcode = dex::OP_INVOKE_STATIC_RANGE;
+        case dex::INVOKE_VIRTUAL_RANGE:
+          new_call_opcode = dex::INVOKE_STATIC_RANGE;
           break;
         default:
           // skip instruction ...
           continue;
       }
-      assert(new_call_opcode != dex::OP_NOP);
+      assert(new_call_opcode != dex::NOP);
 
       auto orig_method = bytecode->CastOperand<lir::Method>(1)->ir_method;
 
@@ -171,7 +171,7 @@ void StressEntryHook(std::shared_ptr<ir::DexFile> dex_ir) {
 
     // 3. call bytecode
     auto call = code_ir.Alloc<lir::Bytecode>();
-    call->opcode = dex::OP_INVOKE_STATIC_RANGE;
+    call->opcode = dex::INVOKE_STATIC_RANGE;
     call->operands.push_back(args);
     call->operands.push_back(target_method);
 
@@ -230,29 +230,29 @@ void StressExitHook(std::shared_ptr<ir::DexFile> dex_ir) {
         continue;
       }
 
-      dex::Opcode move_result_opcode = dex::OP_NOP;
+      dex::Opcode move_result_opcode = dex::NOP;
       dex::u4 reg = 0;
       int reg_count = 0;
 
       switch (bytecode->opcode) {
-        case dex::OP_RETURN_VOID:
+        case dex::RETURN_VOID:
           SLICER_CHECK(return_void);
           break;
-        case dex::OP_RETURN:
+        case dex::RETURN:
           SLICER_CHECK(!return_void);
-          move_result_opcode = dex::OP_MOVE_RESULT;
+          move_result_opcode = dex::MOVE_RESULT;
           reg = bytecode->CastOperand<lir::VReg>(0)->reg;
           reg_count = 1;
           break;
-        case dex::OP_RETURN_OBJECT:
+        case dex::RETURN_OBJECT:
           SLICER_CHECK(!return_void);
-          move_result_opcode = dex::OP_MOVE_RESULT_OBJECT;
+          move_result_opcode = dex::MOVE_RESULT_OBJECT;
           reg = bytecode->CastOperand<lir::VReg>(0)->reg;
           reg_count = 1;
           break;
-        case dex::OP_RETURN_WIDE:
+        case dex::RETURN_WIDE:
           SLICER_CHECK(!return_void);
-          move_result_opcode = dex::OP_MOVE_RESULT_WIDE;
+          move_result_opcode = dex::MOVE_RESULT_WIDE;
           reg = bytecode->CastOperand<lir::VRegPair>(0)->base_reg;
           reg_count = 2;
           break;
@@ -264,7 +264,7 @@ void StressExitHook(std::shared_ptr<ir::DexFile> dex_ir) {
       // the call bytecode
       auto args = code_ir.Alloc<lir::VRegRange>(reg, reg_count);
       auto call = code_ir.Alloc<lir::Bytecode>();
-      call->opcode = dex::OP_INVOKE_STATIC_RANGE;
+      call->opcode = dex::INVOKE_STATIC_RANGE;
       call->operands.push_back(args);
       call->operands.push_back(target_method);
       code_ir.instructions.InsertBefore(bytecode, call);
@@ -276,7 +276,7 @@ void StressExitHook(std::shared_ptr<ir::DexFile> dex_ir) {
       //   a new LIR node, but it's also fragile: we need to be
       //   very careful about mutating shared nodes.
       //
-      if (move_result_opcode != dex::OP_NOP) {
+      if (move_result_opcode != dex::NOP) {
         auto move_result = code_ir.Alloc<lir::Bytecode>();
         move_result->opcode = move_result_opcode;
         move_result->operands.push_back(bytecode->operands[0]);
@@ -408,22 +408,22 @@ void CodeCoverage(std::shared_ptr<ir::DexFile> dex_ir) {
 
       // special case: don't separate 'move-result-<kind>' from the preceding invoke
       auto opcode = static_cast<lir::Bytecode*>(trace_point)->opcode;
-      if (opcode == dex::OP_MOVE_RESULT ||
-          opcode == dex::OP_MOVE_RESULT_WIDE ||
-          opcode == dex::OP_MOVE_RESULT_OBJECT) {
+      if (opcode == dex::MOVE_RESULT ||
+          opcode == dex::MOVE_RESULT_WIDE ||
+          opcode == dex::MOVE_RESULT_OBJECT) {
         trace_point = trace_point->next;
       }
 
       // arg_reg = block_id
       auto load_block_id = code_ir.Alloc<lir::Bytecode>();
-      load_block_id->opcode = dex::OP_CONST;
+      load_block_id->opcode = dex::CONST;
       load_block_id->operands.push_back(code_ir.Alloc<lir::VReg>(scratch_reg));
       load_block_id->operands.push_back(code_ir.Alloc<lir::Const32>(basic_block_id));
       code_ir.instructions.InsertBefore(trace_point, load_block_id);
 
       // call the tracing method
       auto trace_call = code_ir.Alloc<lir::Bytecode>();
-      trace_call->opcode = dex::OP_INVOKE_STATIC_RANGE;
+      trace_call->opcode = dex::INVOKE_STATIC_RANGE;
       trace_call->operands.push_back(code_ir.Alloc<lir::VRegRange>(scratch_reg, 1));
       trace_call->operands.push_back(tracing_method);
       code_ir.instructions.InsertBefore(trace_point, trace_call);

@@ -95,7 +95,7 @@ class DetourHook : public Transformation {
   ir::MethodId orig_method_id_;
   ir::MethodId detour_method_id_;
 
-  // Returns a new opcode to replace the desired opcode or OP_NOP otherwise.
+  // Returns a new opcode to replace the desired opcode or NOP otherwise.
   virtual dex::Opcode GetNewOpcode(dex::Opcode opcode) = 0;
 };
 
