@@ -127,17 +127,22 @@ InstructionIndexType GetIndexTypeFromOpcode(Opcode opcode) {
 // use that opcode, in (16-bit) code units. Unimplemented opcodes as
 // well as the "breakpoint" opcode have a width of zero.
 static constexpr std::array<u1, kNumPackedOpcodes> gInstructionWidthTable = {
-  1, 1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 3, 2, 2, 3,
-  5, 2, 2, 3, 2, 1, 1, 2, 2, 1, 2, 2, 3, 3, 3, 1, 1, 2, 3, 3, 3, 2, 2, 2,
-  2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2,
-  2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
-  2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 0, 3, 3, 3, 3,
-  3, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
-  2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2,
-  2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 2, 3, 3,
-  3, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 2, 2, 2, 0,
+  1, 1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 1, 1, 1, 1, 1,
+  1, 1, 1, 2, 3, 2, 2, 3, 5, 2, 2, 3, 2, 1, 1, 2,
+  2, 1, 2, 2, 3, 3, 3, 1, 1, 2, 3, 3, 3, 2, 2, 2,
+  2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0,
+  0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+  2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+  2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3,
+  3, 3, 3, 0, 3, 3, 3, 3, 3, 0, 0, 1, 1, 1, 1, 1,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+  2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+  2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 2, 3, 3,
+  3, 1, 2, 0, 0, 0, 0, 0, 0, 0, 4, 4, 3, 3, 2, 2,
 };
 
 size_t GetWidthFromOpcode(Opcode opcode) {
@@ -457,9 +462,9 @@ static constexpr std::array<InstructionFormat, kNumPackedOpcodes> gInstructionFo
   kFmt22b,  kFmt22b,  kFmt22b,  kFmt22b,  kFmt22b,  kFmt22b,  kFmt22b,
   kFmt22b,  kFmt22b,  kFmt22b,  kFmt22c,  kFmt22c,  kFmt21c,  kFmt21c,
   kFmt22c,  kFmt22c,  kFmt22c,  kFmt21c,  kFmt21c,  kFmt00x,  kFmt20bc,
-  kFmt35mi, kFmt3rmi, kFmt35c,  kFmt10x,  kFmt22cs, kFmt22cs, kFmt22cs,
-  kFmt22cs, kFmt22cs, kFmt22cs, kFmt35ms, kFmt3rms, kFmt35ms, kFmt3rms,
-  kFmt22c,  kFmt21c,  kFmt21c,  kFmt00x,
+  kFmt35mi, kFmt3rmi, kFmt35c,  kFmt10x,  kFmt22cs, kFmt00x,  kFmt00x,
+  kFmt00x,  kFmt00x,  kFmt00x,  kFmt00x,  kFmt00x,  kFmt45cc, kFmt4rcc,
+  kFmt35c,  kFmt3rc,  kFmt21c,  kFmt21c,
 };
 
 InstructionFormat GetFormatFromOpcode(Opcode opcode) {
@@ -883,12 +888,33 @@ Instruction DecodeInstruction(const u2* bytecode) {
       dec.vB = bytecode[1];
       dec.vC = bytecode[2];
       break;
-    case kFmt51l:  // op vAA, #+BBBBBBBBBBBBBBBB
+    case kFmt45cc: {
+      // AG op BBBB FEDC HHHH
+      dec.vA = InstB(inst);  // This is labelled A in the spec.
+      dec.vB = bytecode[1];  // vB meth@BBBB
+
+      u2 regList = bytecode[2];
+      dec.vC = regList & 0xf;
+      dec.arg[0] = (regList >> 4) & 0xf;  // vD
+      dec.arg[1] = (regList >> 8) & 0xf;  // vE
+      dec.arg[2] = (regList >> 12);       // vF
+      dec.arg[3] = InstA(inst);           // vG
+      dec.arg[4] = bytecode[3];           // vH proto@HHHH
+    } break;
+    case kFmt4rcc: {
+      // AA op BBBB CCCC HHHH
+      dec.vA = InstAA(inst);
+      dec.vB = bytecode[1];
+      dec.vC = bytecode[2];
+      dec.arg[4] = bytecode[3];  // vH proto@HHHH
+    } break;
+    case kFmt51l:   // op vAA, #+BBBBBBBBBBBBBBBB
       dec.vA = InstAA(inst);
       dec.vB_wide = FetchU8(bytecode + 1);
       break;
     default:
-      SLICER_FATAL("Can't decode unexpected format 0x%02x", format);
+      SLICER_FATAL("Can't decode unexpected format 0x%02x (op=0x%02x)", format,
+                   opcode);
   }
 
   return dec;
