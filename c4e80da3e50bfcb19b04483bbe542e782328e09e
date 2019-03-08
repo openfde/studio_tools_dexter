@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c01894d2_da79dc9d",
+        "filename": "slicer/dex_bytecode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1414522
+      },
+      "writtenOn": "2019-03-08T18:47:25Z",
+      "side": 1,
+      "message": "I agree with using a list instead of individual tables.\nHowever, I\u0027d keep dexter/slicer in tools as it is not part of ART and more of a dev tool (the only users are profiler and dexmaker AFAIK). Moving would also entail updating repo manifests and such, causing churn.\nI\u0027m totally fine masking the internal instructions as \"unused\" as long as I have sufficient information (e.g. width, flags) to decode them.",
+      "parentUuid": "592d15c4_39732c58",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 19
+      },
+      "revId": "c4e80da3e50bfcb19b04483bbe542e782328e09e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7cdc2b73_d57caf62",
         "filename": "slicer/dex_bytecode.cc",
         "patchSetId": 3
