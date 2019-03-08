@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "24804919_3d16a80f",
+        "filename": "slicer/dex_bytecode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1094349
+      },
+      "writtenOn": "2019-03-08T20:50:11Z",
+      "side": 1,
+      "message": "Would it be a problem to clone dex_instruction_list into dexter?\nWe do that for the jvmti header anyway because it is not available in the ndk.",
+      "parentUuid": "c01894d2_da79dc9d",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 19
+      },
+      "revId": "c4e80da3e50bfcb19b04483bbe542e782328e09e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7cdc2b73_d57caf62",
         "filename": "slicer/dex_bytecode.cc",
         "patchSetId": 3
