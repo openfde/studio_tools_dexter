@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "592d15c4_39732c58",
+        "filename": "slicer/dex_bytecode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1071150
+      },
+      "writtenOn": "2019-03-08T10:56:40Z",
+      "side": 1,
+      "message": "I\u0027d consider taking a copy of dex_instruction_list.h from ART and using it as the basis for these tables. It might also make such syncs easier in future (possibly).\n\ndex_instruction_list.h isn\u0027t part of any ART public API so should not be included directly. To be more robust, we could consider moving this project from tools/ to art/ and then including the those internals wouldn\u0027t be problematic as we could assert compatibility between slicers external API and ART\u0027s definitions.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 19
+      },
+      "revId": "c4e80da3e50bfcb19b04483bbe542e782328e09e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cdc2b73_d57caf62",
+        "filename": "slicer/dex_bytecode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1071150
+      },
+      "writtenOn": "2019-03-08T10:56:40Z",
+      "side": 1,
+      "message": "The dependence on the format enum values here might be fragile.\n\nConsider switching over all enum values (no default).",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 3
+      },
+      "revId": "c4e80da3e50bfcb19b04483bbe542e782328e09e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "734edc53_e81855be",
+        "filename": "slicer/dex_bytecode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1071150
+      },
+      "writtenOn": "2019-03-08T10:56:40Z",
+      "side": 1,
+      "message": "Suggest replacing final break statements here with \"return\" and getting rid of default clause by moving SLICER_FATAL after this switch.",
+      "range": {
+        "startLine": 918,
+        "startChar": 6,
+        "endLine": 918,
+        "endChar": 11
+      },
+      "revId": "c4e80da3e50bfcb19b04483bbe542e782328e09e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beeffde8_cecc4db2",
+        "filename": "slicer/export/slicer/dex_bytecode.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1071150
+      },
+      "writtenOn": "2019-03-08T10:56:40Z",
+      "side": 1,
+      "message": "Maybe add a comment here:\n   // \"QUICK\" bytecode\n\nThe original naming choice doesn\u0027t indicate this, but does for the others.",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 35
+      },
+      "revId": "c4e80da3e50bfcb19b04483bbe542e782328e09e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f691500a_f2afc450",
+        "filename": "slicer/reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1071150
+      },
+      "writtenOn": "2019-03-08T10:56:40Z",
+      "side": 1,
+      "message": "CallSiteIds \u0026 MethodHandleIds",
+      "revId": "c4e80da3e50bfcb19b04483bbe542e782328e09e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdce2a7a_e986b449",
+        "filename": "slicer/reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1071150
+      },
+      "writtenOn": "2019-03-08T10:56:40Z",
+      "side": 1,
+      "message": "case 0x15 (MethodType)\n...\ncase 0x16 (MethodHandle)",
+      "revId": "c4e80da3e50bfcb19b04483bbe542e782328e09e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6791ff88_ce5dad78",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1071150
+      },
+      "writtenOn": "2019-03-08T10:56:40Z",
+      "side": 1,
+      "message": "MethodType\nMethodHandle",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "c4e80da3e50bfcb19b04483bbe542e782328e09e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f1ed7d0_d6ff761e",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1071150
+      },
+      "writtenOn": "2019-03-08T10:56:40Z",
+      "side": 1,
+      "message": "MethodHandles\nCallSites",
+      "revId": "c4e80da3e50bfcb19b04483bbe542e782328e09e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
