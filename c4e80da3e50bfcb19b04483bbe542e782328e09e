@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "3fbb2220_92341247",
+        "filename": "slicer/dex_bytecode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1071150
+      },
+      "writtenOn": "2019-03-09T10:34:28Z",
+      "side": 1,
+      "message": "I don\u0027t see there\u0027s any problem with cloning the file in the near term.\n\nWe\u0027re about to get into unbundling ART otherwise I\u0027d suggest we could offer a header-only library (though not sure where else this code is built from source).",
+      "parentUuid": "24804919_3d16a80f",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 19
+      },
+      "revId": "c4e80da3e50bfcb19b04483bbe542e782328e09e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7cdc2b73_d57caf62",
         "filename": "slicer/dex_bytecode.cc",
         "patchSetId": 3
