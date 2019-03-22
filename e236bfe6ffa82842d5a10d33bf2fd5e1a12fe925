@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d73504ad_2bd3dde7",
+        "filename": "slicer/export/slicer/dex_bytecode.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1071150
+      },
+      "writtenOn": "2019-03-22T11:01:40Z",
+      "side": 1,
+      "message": "Could use \"...\"",
+      "range": {
+        "startLine": 40,
+        "startChar": 40,
+        "endLine": 40,
+        "endChar": 56
+      },
+      "revId": "e236bfe6ffa82842d5a10d33bf2fd5e1a12fe925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "646fea87_dcf8151e",
+        "filename": "slicer/export/slicer/dex_bytecode.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1071150
+      },
+      "writtenOn": "2019-03-22T11:01:40Z",
+      "side": 1,
+      "message": "This could use token pasting to lessen churn in the CL.\n\nOP_##cname",
+      "range": {
+        "startLine": 40,
+        "startChar": 58,
+        "endLine": 40,
+        "endChar": 64
+      },
+      "revId": "e236bfe6ffa82842d5a10d33bf2fd5e1a12fe925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c6264ff_78b953c2",
+        "filename": "slicer/export/slicer/dex_instruction_list.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1071150
+      },
+      "writtenOn": "2019-03-22T11:01:40Z",
+      "side": 1,
+      "message": "Up to you, but could pass this through sed to change these to match existing code and include that in the cloning comment above:\n\nsed -e \u0027s/k\\([0-9]\\+[0-9a-z]\\)/kFmt\\1/\u0027",
+      "range": {
+        "startLine": 26,
+        "startChar": 21,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "e236bfe6ffa82842d5a10d33bf2fd5e1a12fe925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
