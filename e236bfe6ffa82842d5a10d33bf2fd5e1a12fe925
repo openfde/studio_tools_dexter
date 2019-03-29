@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7eb09b31_8cff201f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1414522
+      },
+      "writtenOn": "2019-03-29T01:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ff49b29_201dd302",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 21
+      },
+      "revId": "e236bfe6ffa82842d5a10d33bf2fd5e1a12fe925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d73504ad_2bd3dde7",
         "filename": "slicer/export/slicer/dex_bytecode.h",
         "patchSetId": 4
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "5038c1ef_bfd1e67f",
+        "filename": "slicer/export/slicer/dex_bytecode.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1414522
+      },
+      "writtenOn": "2019-03-29T01:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d73504ad_2bd3dde7",
+      "range": {
+        "startLine": 40,
+        "startChar": 40,
+        "endLine": 40,
+        "endChar": 56
+      },
+      "revId": "e236bfe6ffa82842d5a10d33bf2fd5e1a12fe925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0cdab31_48c74047",
+        "filename": "slicer/export/slicer/dex_bytecode.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1414522
+      },
+      "writtenOn": "2019-03-29T01:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "646fea87_dcf8151e",
+      "range": {
+        "startLine": 40,
+        "startChar": 58,
+        "endLine": 40,
+        "endChar": 64
+      },
+      "revId": "e236bfe6ffa82842d5a10d33bf2fd5e1a12fe925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c6264ff_78b953c2",
         "filename": "slicer/export/slicer/dex_instruction_list.h",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "e236bfe6ffa82842d5a10d33bf2fd5e1a12fe925",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4411b34c_f4db43c6",
+        "filename": "slicer/export/slicer/dex_instruction_list.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1414522
+      },
+      "writtenOn": "2019-03-29T01:20:23Z",
+      "side": 1,
+      "message": "As much as I\u0027d like to minimize churn, I do want to keep this file pristine so future updates can just be a copy from the source.",
+      "parentUuid": "2c6264ff_78b953c2",
+      "range": {
+        "startLine": 26,
+        "startChar": 21,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "e236bfe6ffa82842d5a10d33bf2fd5e1a12fe925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
