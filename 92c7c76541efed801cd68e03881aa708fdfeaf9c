@@ -1,0 +1,7 @@
+Code-Review+2: Alex Light <allight@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Matthew Gharrity <gharrma@google.com>
+Submitted-at: Tue, 18 Jun 2019 02:01:15 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/tools/dexter/+/984359
+Project: platform/tools/dexter
+Branch: refs/heads/master
