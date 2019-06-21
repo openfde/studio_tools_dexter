@@ -50,12 +50,12 @@ cc_library {
     rtti: true,
 }
 
-cc_library_static {
+cc_library {
     name: "slicer_ndk_no_rtti",
     defaults: [
         "slicer_defaults",
     ],
-    host_supported: false,
+    host_supported: true,
     sdk_version: "current",
     stl: "libc++_static",
 }
