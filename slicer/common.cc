@@ -22,11 +22,34 @@
 #include <set>
 #include <utility>
 
+#ifdef __ANDROID__
+#include <android/log.h>
+#endif
+
 namespace slicer {
+
+namespace {
+
+void log_helper(bool fatal, const char* fmt, const char* expr, int line, const char* file) {
+#ifdef __ANDROID__
+  __android_log_print(fatal ? ANDROID_LOG_FATAL : ANDROID_LOG_WARN,
+                      "slicer",
+                      fmt,
+                      expr,
+                      file,
+                      line);
+#else
+  printf("\n");
+  printf(fmt, expr, file, line);
+  printf("\n\n");
+#endif
+}
+
+} // namespace
 
 // Helper for the default SLICER_CHECK() policy
 void _checkFailed(const char* expr, int line, const char* file) {
-  printf("\nSLICER_CHECK failed [%s] at %s:%d\n\n", expr, file, line);
+  log_helper(true, "SLICER_CHECK failed [%s] at %s:%d", expr, line, file);
   abort();
 }
 
@@ -40,7 +63,7 @@ thread_local std::set<std::pair<int, const char*>> weak_failures;
 void _weakCheckFailed(const char* expr, int line, const char* file) {
   auto failure_id = std::make_pair(line, file);
   if (weak_failures.find(failure_id) == weak_failures.end()) {
-    printf("\nSLICER_WEAK_CHECK failed [%s] at %s:%d\n\n", expr, file, line);
+    log_helper(false, "SLICER_WEAK_CHECK failed [%s] at %s:%d", expr, line, file);
     weak_failures.insert(failure_id);
   }
 }
@@ -49,7 +72,11 @@ void _weakCheckFailed(const char* expr, int line, const char* file) {
 void _fatal(const char* format, ...) {
   va_list args;
   va_start(args, format);
+#ifdef __ANDROID__
+  __android_log_vprint(ANDROID_LOG_FATAL, "slicer", format, args);
+#else
   vprintf(format, args);
+#endif
   va_end(args);
   abort();
 }

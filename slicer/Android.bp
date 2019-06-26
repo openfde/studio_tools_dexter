@@ -19,6 +19,11 @@ cc_defaults {
     export_include_dirs: ["export"],
     device_supported: true,
     shared_libs: ["libz"],
+    target: {
+        android: {
+            shared_libs: ["liblog"],
+        },
+    },
     cflags: [
         "-Wall",
         "-Werror",
