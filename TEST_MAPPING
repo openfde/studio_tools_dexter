@@ -1,10 +1,26 @@
 {
   "presubmit": [
     {
-      "name": "CtsInlineMockingTestCases"
+      "name": "CtsInlineMockingTestCases",
+      "options": [
+        {
+          "shell-timeout": "300000"
+        },
+        {
+          "test-timeout": "300000"
+        }
+      ]
     },
     {
-      "name": "CtsExtendedMockingTestCases"
+      "name": "CtsExtendedMockingTestCases",
+      "options": [
+        {
+          "shell-timeout": "300000"
+        },
+        {
+          "test-timeout": "300000"
+        }
+      ]
     }
   ],
   "imports": [
