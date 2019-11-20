@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e6a1fea_9fbc1168",
+        "filename": "slicer/instrumentation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1414522
+      },
+      "writtenOn": "2019-11-20T23:52:46Z",
+      "side": 1,
+      "message": "Nit: use switch-case",
+      "revId": "46a9cfab6b5de64b71f39feb23ea0b8b18b6c0bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
