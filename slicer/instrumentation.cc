@@ -39,7 +39,7 @@ bool EntryHook::Apply(lir::CodeIr* code_ir) {
   std::vector<ir::Type*> param_types;
   if ((ir_method->access_flags & dex::kAccStatic) == 0) {
     ir::Type* this_argument_type;
-    if (use_object_type_for_this_argument_) {
+    if (tweak_ == tweak::thisAsObject) {
       this_argument_type = builder.GetType("Ljava/lang/Object;");
     } else {
       this_argument_type = ir_method->decl->parent;

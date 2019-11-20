@@ -40,23 +40,33 @@ class Transformation {
 // an explicit "this" argument for non-static methods.
 class EntryHook : public Transformation {
  public:
-  explicit EntryHook(
-      const ir::MethodId& hook_method_id,
-      bool use_object_type_for_this_argument = false)
-      : hook_method_id_(hook_method_id),
-        use_object_type_for_this_argument_(use_object_type_for_this_argument) {
+  enum class tweak {
+    none,
+    // Return the "this" argument of non-static methods as the "Object" type.
+    // This can be helpful when the code you want to handle the hook doesn't
+    // have access to the actual type in its classpath.
+    thisAsObject
+  };
+
+  explicit EntryHook(const ir::MethodId& hook_method_id, tweak tweak)
+      : hook_method_id_(hook_method_id), tweak_(tweak) {
     // hook method signature is generated automatically
     SLICER_CHECK(hook_method_id_.signature == nullptr);
   }
+
+  // TODO: This constructor is left in temporarily as we move callers away from
+  // it to the new `tweak` constructor
+  explicit EntryHook(const ir::MethodId& hook_method_id,
+                     bool use_object_type_for_this_argument = false)
+      : EntryHook(hook_method_id, use_object_type_for_this_argument
+                                      ? tweak::thisAsObject
+                                      : tweak::none) {}
 
   virtual bool Apply(lir::CodeIr* code_ir) override;
 
  private:
   ir::MethodId hook_method_id_;
-  // If true, "this" argument of non-static methods is forwarded as Object type.
-  // For example "this" argument of OkHttpClient type is forwared as Object and
-  // is used to get OkHttp class loader.
-  bool use_object_type_for_this_argument_;
+  tweak tweak_;
 };
 
 // Insert a call to the "exit hook" method before every return
