@@ -22,6 +22,30 @@
       "revId": "8d98ae0cb312d8b74fceef9140719e5eae2a79a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a181ad8_e8b9da44",
+        "filename": "slicer/export/slicer/instrumentation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047533
+      },
+      "writtenOn": "2019-11-20T23:37:17Z",
+      "side": 1,
+      "message": "Ah thanks. I was using cppreference. Looks like our style guide recommends\n\nTweak {\n  NONE,\n  THIS_AS_OBJECT\n}\n\nhttps://google.github.io/styleguide/cppguide.html#Enumerator_Names\n\ncorrect?",
+      "parentUuid": "86188640_4c57acdf",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 18
+      },
+      "revId": "8d98ae0cb312d8b74fceef9140719e5eae2a79a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
