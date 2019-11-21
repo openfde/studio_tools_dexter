@@ -16,6 +16,24 @@
       "revId": "46a9cfab6b5de64b71f39feb23ea0b8b18b6c0bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4b5eac3_9be5a92c",
+        "filename": "slicer/instrumentation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047533
+      },
+      "writtenOn": "2019-11-21T00:32:51Z",
+      "side": 1,
+      "message": "Done\n\n(and thanks for your help with showing me how to verify my changes)",
+      "parentUuid": "7e6a1fea_9fbc1168",
+      "revId": "46a9cfab6b5de64b71f39feb23ea0b8b18b6c0bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
