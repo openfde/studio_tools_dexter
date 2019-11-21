@@ -1,0 +1,7 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: David Herman <davidherman@google.com>
+Submitted-by: David Herman <davidherman@google.com>
+Submitted-at: Thu, 21 Nov 2019 18:47:17 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/tools/dexter/+/1171199
+Project: platform/tools/dexter
+Branch: refs/heads/master
