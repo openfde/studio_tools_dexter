@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "549b9cc0_84a43fe7",
+        "filename": "slicer/instrumentation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047533
+      },
+      "writtenOn": "2019-11-22T19:36:55Z",
+      "side": 1,
+      "message": "Just curious, why is this new code necessary?",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "924c21d39d0dd3a51d933a064a21ea8f6eae2001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7514e5a8_e02b9ea6",
+        "filename": "slicer/instrumentation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047533
+      },
+      "writtenOn": "2019-11-22T19:36:55Z",
+      "side": 1,
+      "message": "Should this be in the anonymous namespace section at the top?",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 112
+      },
+      "revId": "924c21d39d0dd3a51d933a064a21ea8f6eae2001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
