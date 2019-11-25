@@ -45,6 +45,30 @@
       "revId": "1274ea49512ed3173bdde278244cf7efe9a77a37",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca5c6aa2_713d3679",
+        "filename": "slicer/instrumentation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1098853
+      },
+      "writtenOn": "2019-11-25T17:19:19Z",
+      "side": 1,
+      "message": "I receive following error if I don\u0027t do this:\n\nVerification error in java.lang.String test.inspector.Bar.foo(java.lang.String, long, java.lang.String)\n[bash-Input]: StudioTransport[E]: JVMTI error: 62(JVMTI_ERROR_FAILS_VERIFICATION) \n[bash-Error]: dalvikvm64 W 11-25 17:17:32   144   192 method_verifier.cc:5276] java.lang.String test.inspector.Bar.foo(java.lang.String, long, java.lang.String) failed to verify: java.lang.String test.inspector.Bar.foo(java.lang.String, long, java.lang.String): [0x44] returning \u0027Reference: java.lang.Object\u0027, but expected from declaration \u0027Precise Reference: java.lang.String\u0027\n\nSo I added that cast, is there a better way around?",
+      "parentUuid": "9471f2f0_145e564a",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 48
+      },
+      "revId": "1274ea49512ed3173bdde278244cf7efe9a77a37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
