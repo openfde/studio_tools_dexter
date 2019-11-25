@@ -48,20 +48,12 @@ class EntryHook : public Transformation {
     ThisAsObject
   };
 
-  explicit EntryHook(const ir::MethodId& hook_method_id, Tweak tweak)
+  explicit EntryHook(const ir::MethodId& hook_method_id,
+                     Tweak tweak = Tweak::None)
       : hook_method_id_(hook_method_id), tweak_(tweak) {
     // hook method signature is generated automatically
     SLICER_CHECK(hook_method_id_.signature == nullptr);
   }
-
-  // TODO: Delete this legacy constrcutor.
-  // It is left in temporarily so we can move callers away from it to the new
-  // `tweak` constructor.
-  explicit EntryHook(const ir::MethodId& hook_method_id,
-                     bool use_object_type_for_this_argument = false)
-      : EntryHook(hook_method_id, use_object_type_for_this_argument
-                                      ? Tweak::ThisAsObject
-                                      : Tweak::None) {}
 
   virtual bool Apply(lir::CodeIr* code_ir) override;
 
