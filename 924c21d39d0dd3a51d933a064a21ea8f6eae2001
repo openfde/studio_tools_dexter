@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "be1a27ee_759a39a6",
+        "filename": "slicer/instrumentation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1098853
+      },
+      "writtenOn": "2019-11-25T11:39:37Z",
+      "side": 1,
+      "message": "It is not new code, I\u0027ve just moved it from line 95 to reuse it. This code finds first instructions in a method and we\u0027ll insert our call before it.",
+      "parentUuid": "549b9cc0_84a43fe7",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "924c21d39d0dd3a51d933a064a21ea8f6eae2001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7514e5a8_e02b9ea6",
         "filename": "slicer/instrumentation.cc",
         "patchSetId": 1
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "bb543a9b_6ad95f14",
+        "filename": "slicer/instrumentation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1098853
+      },
+      "writtenOn": "2019-11-25T11:39:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7d97d4e_80fab29e",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 112
+      },
+      "revId": "924c21d39d0dd3a51d933a064a21ea8f6eae2001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3c61630_c52eee34",
+        "filename": "slicer/instrumentation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1098853
+      },
+      "writtenOn": "2019-11-25T11:39:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7514e5a8_e02b9ea6",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 112
+      },
+      "revId": "924c21d39d0dd3a51d933a064a21ea8f6eae2001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f4552c1_9c733b95",
         "filename": "slicer/instrumentation.cc",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "924c21d39d0dd3a51d933a064a21ea8f6eae2001",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "668ca1f7_d7804240",
+        "filename": "slicer/instrumentation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1098853
+      },
+      "writtenOn": "2019-11-25T11:39:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f4552c1_9c733b95",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 111
+      },
+      "revId": "924c21d39d0dd3a51d933a064a21ea8f6eae2001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
