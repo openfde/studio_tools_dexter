@@ -93,6 +93,30 @@
       "revId": "1274ea49512ed3173bdde278244cf7efe9a77a37",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d72750c2_ba659473",
+        "filename": "slicer/instrumentation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1047769
+      },
+      "writtenOn": "2019-11-25T22:08:03Z",
+      "side": 1,
+      "message": "Sorry I thought this was CHECK_CAST-ing the argument of the hook. What you have is good.",
+      "parentUuid": "ca5c6aa2_713d3679",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 48
+      },
+      "revId": "1274ea49512ed3173bdde278244cf7efe9a77a37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
