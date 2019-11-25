@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ae3117e_9aa60752",
+        "filename": "slicer/instrumentation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1047769
+      },
+      "writtenOn": "2019-11-25T17:14:10Z",
+      "side": 1,
+      "message": "nit: line length.",
+      "range": {
+        "startLine": 278,
+        "startChar": 2,
+        "endLine": 278,
+        "endChar": 14
+      },
+      "revId": "1274ea49512ed3173bdde278244cf7efe9a77a37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9471f2f0_145e564a",
+        "filename": "slicer/instrumentation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1047769
+      },
+      "writtenOn": "2019-11-25T17:14:10Z",
+      "side": 1,
+      "message": "I don\u0027t believe this is needed. Just calling the function should be good enough.",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 48
+      },
+      "revId": "1274ea49512ed3173bdde278244cf7efe9a77a37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
