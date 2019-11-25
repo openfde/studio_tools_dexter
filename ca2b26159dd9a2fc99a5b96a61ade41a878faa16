@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1dac4988_03907595",
+        "filename": "slicer/export/slicer/instrumentation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047769
+      },
+      "writtenOn": "2019-11-25T21:13:00Z",
+      "side": 0,
+      "message": "Probably want to leave this or you\u0027ll have to go and fix up and failures.\n\nEG art/test/980-redefine-object/redef_object.cc",
+      "revId": "ca2b26159dd9a2fc99a5b96a61ade41a878faa16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
