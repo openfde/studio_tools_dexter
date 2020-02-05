@@ -493,15 +493,24 @@ void RegsHistogram(std::shared_ptr<ir::DexFile> dex_ir) {
 
 // Test slicer::MethodInstrumenter + Tweak::ArrayParams
 void TestArrayParamsEntryHook(std::shared_ptr<ir::DexFile> dex_ir) {
-  slicer::MethodInstrumenter mi(dex_ir);
-  mi.AddTransformation<slicer::EntryHook>(ir::MethodId("LTracer;", "onFooEntry"),
-                                          slicer::EntryHook::Tweak::ArrayParams);
+  {
+     // Test against a method that takes params, Tracer.onFooEntry(Target, int, String))
+    slicer::MethodInstrumenter mi(dex_ir);
+    mi.AddTransformation<slicer::EntryHook>(ir::MethodId("LTracer;", "onFooEntry"),
+                                            slicer::EntryHook::Tweak::ArrayParams);
 
-  auto method1 = ir::MethodId("LTarget;", "foo", "(ILjava/lang/String;)I");
-  SLICER_CHECK(mi.InstrumentMethod(method1));
+    auto method1 = ir::MethodId("LTarget;", "foo", "(ILjava/lang/String;)I");
+    SLICER_CHECK(mi.InstrumentMethod(method1));
 
-  auto method2 = ir::MethodId("LTarget;", "foo", "(I[[Ljava/lang/String;)Ljava/lang/Integer;");
-  SLICER_CHECK(mi.InstrumentMethod(method2));
+    auto method2 = ir::MethodId("LTarget;", "foo", "(I[[Ljava/lang/String;)Ljava/lang/Integer;");
+    SLICER_CHECK(mi.InstrumentMethod(method2));
+  }
+
+  {
+    // Test against a method that has no params, Base's constructor
+    slicer::MethodInstrumenter mi(dex_ir);
+    // Sergey I have no idea what to do here....
+  }
 }
 
 // Test slicer::MethodInstrumenter + Tweak::ReturnAsObject
