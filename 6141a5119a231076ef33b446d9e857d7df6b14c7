@@ -1,0 +1,11 @@
+Open-Source-Licensing+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Code-Review+1: David Herman <davidherman@google.com>
+Code-Review+2: Sergey Vasilinets <sergeyv@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Autosubmit+1: David Herman <davidherman@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Fri, 07 Feb 2020 23:22:32 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/tools/dexter/+/1226708
+Project: platform/tools/dexter
+Branch: refs/heads/master
