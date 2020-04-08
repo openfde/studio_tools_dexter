@@ -87,6 +87,30 @@
       "revId": "871ce4d3a7dac8a93b787910e022726c8aee87c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91b9bb88_930fbcdb",
+        "filename": "slicer/instrumentation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1047769
+      },
+      "writtenOn": "2020-04-08T16:44:19Z",
+      "side": 1,
+      "message": "yeah just set them to 0 or 0xFE_FE_FE_FE or something else. If you happen to have a static marker-object stashed somewhere you could maybe set them all to that (with sget-object). Basically I just think that it would be good to have some standard value to make debugging easier.",
+      "parentUuid": "599f3b50_74fdc41c",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 240,
+        "endChar": 24
+      },
+      "revId": "871ce4d3a7dac8a93b787910e022726c8aee87c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
