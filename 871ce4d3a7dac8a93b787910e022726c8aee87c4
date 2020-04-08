@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d19ac487_bf825547",
+        "filename": "slicer/instrumentation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1098853
+      },
+      "writtenOn": "2020-04-08T15:57:41Z",
+      "side": 1,
+      "message": "almost identical move from ShiftParams()",
+      "revId": "871ce4d3a7dac8a93b787910e022726c8aee87c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fdc4f32_cb28c57e",
+        "filename": "slicer/instrumentation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1098853
+      },
+      "writtenOn": "2020-04-08T15:57:41Z",
+      "side": 1,
+      "message": "Noob question, I use there registries since there is no code before us, however do I need to \n\"clean\" them afterwards? As far as I understand it is illegal to use registry that doesn\u0027t have any value, so I didn\u0027t do anything about. Is it correct?",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 240,
+        "endChar": 24
+      },
+      "revId": "871ce4d3a7dac8a93b787910e022726c8aee87c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
