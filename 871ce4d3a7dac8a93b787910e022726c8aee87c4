@@ -63,6 +63,30 @@
       "revId": "871ce4d3a7dac8a93b787910e022726c8aee87c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "599f3b50_74fdc41c",
+        "filename": "slicer/instrumentation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1098853
+      },
+      "writtenOn": "2020-04-08T16:35:34Z",
+      "side": 1,
+      "message": "Sure! What this \"clean up\"should do? Just do \"const/4 vA, #+B\"? It looks like there is no \"unload\" op.",
+      "parentUuid": "f2a38999_7d26935c",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 240,
+        "endChar": 24
+      },
+      "revId": "871ce4d3a7dac8a93b787910e022726c8aee87c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
