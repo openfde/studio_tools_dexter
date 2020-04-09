@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b6fa843_60bb39d5",
+        "filename": "slicer/instrumentation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1047769
+      },
+      "writtenOn": "2020-04-09T16:11:18Z",
+      "side": 1,
+      "message": "NIT: Can you put a comment saying this is a marker value to help identify uninitialized registers and the decimal representation of this value (-16843010 I think).",
+      "range": {
+        "startLine": 322,
+        "startChar": 61,
+        "endLine": 322,
+        "endChar": 71
+      },
+      "revId": "2a959cb805ac232fcd0a15288f3658aa781c3344",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
