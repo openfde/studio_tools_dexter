@@ -111,6 +111,30 @@
       "revId": "871ce4d3a7dac8a93b787910e022726c8aee87c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e375a699_7e1357fa",
+        "filename": "slicer/instrumentation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1098853
+      },
+      "writtenOn": "2020-04-09T11:34:04Z",
+      "side": 1,
+      "message": "Done. Now I set them to 0xFE_FE_FE_FE",
+      "parentUuid": "91b9bb88_930fbcdb",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 240,
+        "endChar": 24
+      },
+      "revId": "871ce4d3a7dac8a93b787910e022726c8aee87c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
