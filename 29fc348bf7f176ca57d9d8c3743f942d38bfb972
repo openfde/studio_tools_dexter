@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "401eb6de_55d1248b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047769
+      },
+      "writtenOn": "2021-02-26T16:50:08Z",
+      "side": 1,
+      "message": "Other than the change to the API this lgtm",
+      "revId": "29fc348bf7f176ca57d9d8c3743f942d38bfb972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1761cffa_3629fcfe",
+        "filename": "slicer/instrumentation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1047769
+      },
+      "writtenOn": "2021-02-26T16:50:08Z",
+      "side": 1,
+      "message": "AIUI other products rely on the current behavior. While it should be easy to adapt you should make sure to at least let profilers know. Is there any reason you can\u0027t give this it\u0027s own new tweak?\n\n+shukang for FYI",
+      "range": {
+        "startLine": 214,
+        "startChar": 16,
+        "endLine": 214,
+        "endChar": 37
+      },
+      "revId": "29fc348bf7f176ca57d9d8c3743f942d38bfb972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
