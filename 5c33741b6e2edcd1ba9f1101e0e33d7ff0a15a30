@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30722427_fe5ba2ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1098853
+      },
+      "writtenOn": "2021-02-26T14:51:26Z",
+      "side": 1,
+      "message": "One a bit sketchy part: for exit hooks I use v(N-1) registry with no ceremony, when vN is registry used for return call.  An idea is that return call is last call in the method anyway, so it is safe to use that registry since no useful data is going to be lost. I\u0027ve checked with Mads that this seems to be ok approach, but I\u0027m still a bit nervous about it :) ",
+      "revId": "5c33741b6e2edcd1ba9f1101e0e33d7ff0a15a30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
