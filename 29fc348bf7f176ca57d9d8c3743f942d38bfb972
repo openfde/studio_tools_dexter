@@ -39,6 +39,29 @@
       },
       "revId": "29fc348bf7f176ca57d9d8c3743f942d38bfb972",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f33126_d878fb35",
+        "filename": "testdata/expected/mi.array_entry_hook",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1047769
+      },
+      "writtenOn": "2021-02-26T16:51:20Z",
+      "side": 1,
+      "message": "NIT: It might be nice to stick with the standard \u0027Lthe/java/Name;-\u003efunction...\u0027 format.",
+      "range": {
+        "startLine": 52,
+        "startChar": 26,
+        "endLine": 52,
+        "endChar": 58
+      },
+      "revId": "29fc348bf7f176ca57d9d8c3743f942d38bfb972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
