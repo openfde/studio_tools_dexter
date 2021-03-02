@@ -119,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd69cda0_6558f651",
+        "filename": "slicer/export/slicer/instrumentation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047769
+      },
+      "writtenOn": "2021-03-02T18:12:27Z",
+      "side": 1,
+      "message": "That\u0027s kind of what I was suggesting with giving this it\u0027s own tweak and I agree that having a bit-flag would be nicer. In the end I don\u0027t really think it matters that much though and if (as sergey says) there are no other users of this API I don\u0027t have much problem with changing it in this way.",
+      "parentUuid": "151e902a_037ac1e0",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 16
+      },
+      "revId": "29fc348bf7f176ca57d9d8c3743f942d38bfb972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a07320b_38463c10",
         "filename": "slicer/export/slicer/instrumentation.h",
         "patchSetId": 2
