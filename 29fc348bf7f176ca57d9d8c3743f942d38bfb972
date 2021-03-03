@@ -189,6 +189,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f81983b9_af9d5bc6",
+        "filename": "slicer/export/slicer/instrumentation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047533
+      },
+      "writtenOn": "2021-03-03T17:10:58Z",
+      "side": 1,
+      "message": "Thanks Sergey! Sorry for the trouble but that SGTM.",
+      "parentUuid": "a9d7c80b_299a6bf6",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 16
+      },
+      "revId": "29fc348bf7f176ca57d9d8c3743f942d38bfb972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a07320b_38463c10",
