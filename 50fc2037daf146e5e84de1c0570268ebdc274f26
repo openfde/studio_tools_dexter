@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e71854da_9cf30b8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1098853
+      },
+      "writtenOn": "2021-03-05T10:35:14Z",
+      "side": 1,
+      "message": "self +2 (it was already +2ed by Alex and David, but it isn\u0027t sticky here)",
+      "revId": "50fc2037daf146e5e84de1c0570268ebdc274f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
