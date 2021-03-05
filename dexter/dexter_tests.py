@@ -46,7 +46,6 @@ test_cases = {
   'scratch_regs'     : { 'args' : '-d -x stress_scratch_regs', 'input' : ['*.dex'] },
   'regs_usage'       : { 'args' : '-x regs_histogram', 'input' : ['*.dex'] },
   'code_coverage'    : { 'args' : '-d -x code_coverage', 'input' : ['*.dex'] },
-  'array_entry_hook' : { 'args' : '-d -x array_param_entry_hook', 'input' : ['mi.dex'] },
   'object_exit_hook' : { 'args' : '-d -x return_obj_exit_hook', 'input' : ['mi.dex'] },
   'sign_exit_hook'   : { 'args' : '-d -x pass_sign_exit_hook', 'input' : ['mi.dex'] },
 }
