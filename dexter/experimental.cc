@@ -491,19 +491,6 @@ void RegsHistogram(std::shared_ptr<ir::DexFile> dex_ir) {
   PrintHistogram(regs_histogram, "Method extra registers (total - parameters)");
 }
 
-// Test slicer::MethodInstrumenter + Tweak::ArrayParams
-void TestArrayParamsEntryHook(std::shared_ptr<ir::DexFile> dex_ir) {
-  slicer::MethodInstrumenter mi(dex_ir);
-  mi.AddTransformation<slicer::EntryHook>(ir::MethodId("LTracer;", "onFooEntry"),
-                                          slicer::EntryHook::Tweak::ArrayParams);
-
-  auto method1 = ir::MethodId("LTarget;", "foo", "(ILjava/lang/String;)I");
-  SLICER_CHECK(mi.InstrumentMethod(method1));
-
-  auto method2 = ir::MethodId("LTarget;", "foo", "(I[[Ljava/lang/String;)Ljava/lang/Integer;");
-  SLICER_CHECK(mi.InstrumentMethod(method2));
-}
-
 // Test slicer::MethodInstrumenter + Tweak::ReturnAsObject
 void TestReturnAsObjectExitHook(std::shared_ptr<ir::DexFile> dex_ir) {
   slicer::MethodInstrumenter mi(dex_ir);
@@ -541,7 +528,6 @@ std::map<std::string, Experiment> experiments_registry = {
     { "stress_scratch_regs", &StressScratchRegs },
     { "regs_histogram", &RegsHistogram },
     { "code_coverage", &CodeCoverage },
-    { "array_param_entry_hook", &TestArrayParamsEntryHook },
     { "return_obj_exit_hook", &TestReturnAsObjectExitHook },
     { "pass_sign_exit_hook", &TestPassMethodSignatureExitHook },
 };
