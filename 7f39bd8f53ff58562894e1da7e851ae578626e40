@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9eec14a_c41c733e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1080224
+      },
+      "writtenOn": "2021-09-14T12:49:05Z",
+      "side": 1,
+      "message": "I might have missed this conversation. Can you add a few lines to explain the scenario in the commit message?",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "7f39bd8f53ff58562894e1da7e851ae578626e40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "936d9f2e_ed38a19b",
+        "filename": "slicer/instrumentation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080224
+      },
+      "writtenOn": "2021-09-14T12:49:05Z",
+      "side": 1,
+      "message": "Nit: I personally like to avoid passive tone in comments. If I am unsure, I rather explain rigorously why I think it is ok.\n\nI suggest something like:\n\n// This function is used mostly for relocating the input registers when extra scratch registers are needed. If there are no parameters, it should be no-op.",
+      "range": {
+        "startLine": 169,
+        "startChar": 18,
+        "endLine": 169,
+        "endChar": 19
+      },
+      "revId": "7f39bd8f53ff58562894e1da7e851ae578626e40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
