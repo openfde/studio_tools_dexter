@@ -21,11 +21,9 @@
 
 #include <algorithm>
 #include <cstdint>
-#include <map>
 #include <memory>
 #include <vector>
 #include <sstream>
-#include <functional>
 
 namespace ir {
 

@@ -24,7 +24,6 @@
 
 #include <getopt.h>
 #include <stdio.h>
-#include <unistd.h>
 #include <memory>
 #include <sstream>
 #include <map>
