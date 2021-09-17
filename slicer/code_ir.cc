@@ -25,10 +25,7 @@
 #include "slicer/tryblocks_encoder.h"
 
 #include <assert.h>
-#include <string.h>
 #include <algorithm>
-#include <cstdlib>
-#include <type_traits>
 #include <vector>
 
 namespace lir {

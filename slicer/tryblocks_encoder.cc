@@ -18,8 +18,6 @@
 #include "slicer/chronometer.h"
 #include "slicer/common.h"
 
-#include <assert.h>
-
 namespace lir {
 
 bool TryBlocksEncoder::Visit(TryBlockEnd* try_end) {
