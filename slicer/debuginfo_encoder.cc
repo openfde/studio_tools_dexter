@@ -16,7 +16,6 @@
 
 #include "slicer/common.h"
 #include "slicer/debuginfo_encoder.h"
-#include "slicer/chronometer.h"
 
 #include <assert.h>
 
