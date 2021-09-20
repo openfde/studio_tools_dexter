@@ -19,6 +19,7 @@
 
 #include <assert.h>
 #include <array>
+#include <sstream>
 
 namespace dex {
 
@@ -302,8 +303,11 @@ Instruction DecodeInstruction(const u2* bytecode) {
       dec.vB_wide = FetchU8(bytecode + 1);
       return dec;
   }
-  SLICER_FATAL("Can't decode unexpected format 0x%02x (op=0x%02x)", format,
-               opcode);
+
+  std::stringstream ss("Can't decode unexpected format 0x");
+  ss << std::hex << format << "(op=0x" << std::hex << opcode << ")";
+  SLICER_FATAL(ss.str())
 }
+
 
 }  // namespace dex
