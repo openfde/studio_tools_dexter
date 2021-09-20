@@ -15,10 +15,14 @@
  */
 
 #include "slicer/bytecode_encoder.h"
-#include "slicer/common.h"
-#include "slicer/chronometer.h"
 
 #include <assert.h>
+
+#include <iomanip>
+#include <sstream>
+
+#include "slicer/chronometer.h"
+#include "slicer/common.h"
 
 namespace lir {
 
@@ -419,13 +423,19 @@ bool BytecodeEncoder::Visit(Bytecode* bytecode) {
           bytecode_.Push<dex::u2>(Pack_16(B));
         } break;
 
-        default:
-          SLICER_FATAL("Unexpected fmt21h opcode: 0x%02x", opcode);
+        default: {
+          std::stringstream ss("Unexpected fmt21h opcode: 0x");
+          ss << std::hex << std::setfill('0') << std::setw(2) <<  opcode;
+          SLICER_FATAL(ss.str());
+        }
       }
       break;
 
-    default:
-      SLICER_FATAL("Unexpected format: 0x%02x", format);
+    default: {
+      std::stringstream ss("Unexpected format: 0x");
+      ss << std::hex << std::setfill('0') << std::setw(2) << format;
+      SLICER_FATAL(ss.str());
+    }
   }
 
   SLICER_CHECK(bytecode_.size() - buff_offset == 2 * GetWidthFromFormat(format));
@@ -434,19 +444,19 @@ bool BytecodeEncoder::Visit(Bytecode* bytecode) {
 }
 
 bool BytecodeEncoder::Visit(PackedSwitchPayload* packed_switch) {
-  SLICER_CHECK(offset_ % 2 == 0);
+SLICER_CHECK(offset_ % 2 == 0);
 
-  // keep track of the switches
-  packed_switch->offset = offset_;
-  auto& instr = packed_switches_[offset_];
-  SLICER_CHECK(instr == nullptr);
-  instr = packed_switch;
+// keep track of the switches
+packed_switch->offset = offset_;
+auto& instr = packed_switches_[offset_];
+SLICER_CHECK(instr == nullptr);
+instr = packed_switch;
 
-  // we're going to fix up the offsets in a later pass
-  auto orig_size = bytecode_.size();
-  bytecode_.Push<dex::u2>(dex::kPackedSwitchSignature);
-  bytecode_.Push<dex::u2>(Pack_16(packed_switch->targets.size()));
-  bytecode_.Push<dex::s4>(packed_switch->first_key);
+// we're going to fix up the offsets in a later pass
+auto orig_size = bytecode_.size();
+bytecode_.Push<dex::u2>(dex::kPackedSwitchSignature);
+bytecode_.Push<dex::u2>(Pack_16(packed_switch->targets.size()));
+bytecode_.Push<dex::s4>(packed_switch->first_key);
   for (size_t i = 0; i < packed_switch->targets.size(); ++i) {
     bytecode_.Push<dex::u4>(0);
   }
