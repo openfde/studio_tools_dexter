@@ -16,6 +16,7 @@
 
 #pragma once
 
+// clang-format on
 #include "common.h"
 #include "code_ir.h"
 #include "dex_ir.h"
