@@ -22,6 +22,30 @@
       },
       "revId": "88246ef79b89edd7b9473d6b3e0e990dd14021bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55cdbfdb_4e0c8fb7",
+        "filename": "slicer/bytecode_encoder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2021-09-21T21:09:59Z",
+      "side": 1,
+      "message": "The STL is already exposed in several headers.\n\n- buffer.h features \u003cstring\u003e, \u003cvector\u003e, and \u003calgorithm\u003e for example. \n- instrumentation.h (which we use in deploylib) features \u003cmemory\u003e, \u003cset\u003e, \u003cutility\u003e, and \u003cvector\u003e\n\nThe one issue I could forecast would be if slicer were to be linked dynamically instead of statically but I see that MethodInstrumenter already uses std::shared_ptr as parameter so this ship sailed a while ago.",
+      "parentUuid": "c2bc3839_2e2d708f",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 17
+      },
+      "revId": "88246ef79b89edd7b9473d6b3e0e990dd14021bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
