@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2bc3839_2e2d708f",
+        "filename": "slicer/bytecode_encoder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1546095
+      },
+      "writtenOn": "2021-09-21T18:51:55Z",
+      "side": 1,
+      "message": "Just because I don\u0027t think the STL headers were included in slicer anywhere previously, do we know if this has any *potential* knock-on effects for users of slicer elsewhere? \n\nI don\u0027t know enough to know what the risks (if any) would be, so just asking here.",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 17
+      },
+      "revId": "88246ef79b89edd7b9473d6b3e0e990dd14021bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
