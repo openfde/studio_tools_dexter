@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01095b56_72f44dda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1071150
+      },
+      "writtenOn": "2021-10-14T18:56:51Z",
+      "side": 1,
+      "message": "PTAL, this is missing support in the writer, but this isn\u0027t exercised by the test input added here (not investigated thus far if there\u0027s an obvious tweak let me know). Thanks.",
+      "revId": "aaed0c92fd5a421d86acdcb9d809290ec846c1a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
