@@ -305,11 +305,12 @@ Instruction DecodeInstruction(const u2* bytecode) {
       return dec;
   }
 
-  std::stringstream ss("Can't decode unexpected format 0x");
+  std::stringstream ss;
+  ss << "Can't decode unexpected format 0x";
   ss << std::hex << std::setfill('0') << std::setw(2) << format;
   ss << " (op=0x";
   ss << std::hex << std::setfill('0') << std::setw(2) << opcode << ")";
-  SLICER_FATAL(ss.str())
+  SLICER_FATAL(ss.str());
 }
 
 
