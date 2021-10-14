@@ -18,6 +18,7 @@
 
 #include "slicer/dex_ir_builder.h"
 
+#include <iomanip>
 #include <sstream>
 
 namespace slicer {
@@ -461,9 +462,10 @@ bool ExitHook::Apply(lir::CodeIr* code_ir) {
             move_op->operands.push_back(code_ir->Alloc<lir::VRegPair>(reg));
             break;
           default: {
-              std::stringstream ss("Unexpected bytecode opcode ");
-              ss << bytecode->opcode;
-              SLICER_FATAL(ss.str())
+              std::stringstream ss;
+              ss <<"Unexpected bytecode opcode (op=0x" << bytecode->opcode;
+              ss << std::hex << std::setfill('0') << std::setw(2) << bytecode->opcode << ")";
+              SLICER_FATAL(ss.str());
             }
         }
         code_ir->instructions.InsertBefore(bytecode, move_op);
