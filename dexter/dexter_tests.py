@@ -1,9 +1,14 @@
 
+import sys
 import re
 import os
 import glob
 import subprocess
 import argparse
+
+if sys.version_info.major < 3:
+    print('ERROR: Need to run this with Python 3 or a more recent version')
+    exit(1)
 
 # test command line arguments
 argParser = argparse.ArgumentParser(description = 'dexter end-to-end test driver')
@@ -69,7 +74,7 @@ failures = 0
 #
 #    'hello.dex' -> 'expected/hello.map'
 #
-for test_name, test_config in sorted(test_cases.iteritems()):
+for test_name, test_config in sorted(test_cases.items()):
   for input_pattern in test_config['input']:
     input_files = glob.glob(os.path.join(data_root, input_pattern))
 
@@ -86,7 +91,7 @@ for test_name, test_config in sorted(test_cases.iteritems()):
 
       if args.update:
         # update expected output file
-        with open(expected_filename, "w") as f:
+        with open(expected_filename, "wb") as f:
           f.write(actual_output)
       else:
         # compare the actual output with the expected output
