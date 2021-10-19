@@ -64,6 +64,9 @@ void _weakCheckFailed(const char* expr, int line, const char* file);
 void _fatal(const std::string& msg) __attribute__((noreturn));
 #define SLICER_FATAL(msg) slicer::_fatal(msg)
 
+void _log(const std::string& msg);
+#define SLICER_LOG(msg) slicer::_log(msg)
+
 // Annotation customization point for extra validation / state.
 #ifdef NDEBUG
 #define SLICER_EXTRA(x)

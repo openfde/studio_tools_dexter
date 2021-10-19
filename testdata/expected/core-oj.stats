@@ -1,0 +1,37 @@
+
+.dex file statistics:
+  file_size                     : 5067396
+  data_size                     : 4303748
+  link_size                     : 0
+  class_defs_size               : 3652
+  string_ids_size               : 35278
+  type_ids_size                 : 4044
+  proto_ids_size                : 7746
+  field_ids_size                : 13147
+  method_ids_size               : 36407
+  map_list_size                 : 17
+
+
+.dex IR statistics:
+  strings                       : 35277
+  types                         : 4044
+  protos                        : 7746
+  fields                        : 13147
+  encoded_fields                : 12071
+  methods                       : 36407
+  encoded_methods               : 33862
+  classes                       : 3652
+  type_lists                    : 4157
+  code                          : 30015
+  debug_info                    : 29112
+  encoded_values                : 31625
+  encoded_arrays                : 5211
+  annotations                   : 6010
+  annotation_elements           : 6881
+  annotation_sets               : 5329
+  annotation_set_ref_lists      : 0
+  annotations_directories       : 2689
+  field_annotations             : 1214
+  method_annotations            : 11643
+  param_annotations             : 0
+

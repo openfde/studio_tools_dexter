@@ -22,6 +22,9 @@
 
 #include <assert.h>
 #include <string.h>
+#include <iomanip>
+#include <ostream>
+#include <sstream>
 #include <type_traits>
 #include <cstdlib>
 
@@ -31,6 +34,14 @@ Reader::Reader(const dex::u1* image, size_t size) : image_(image), size_(size) {
   // init the header reference
   header_ = ptr<dex::Header>(0);
   ValidateHeader();
+
+  std::stringstream str;
+  str << "[Reader header] " << std::setfill('0') << std::setw(2) << std::hex;
+  for(const dex::u1* p = image; p - image < sizeof(dex::Header); ++p) {
+    str << (uint16_t)(*p) << " ";
+  }
+  str << std::endl;
+  SLICER_LOG(str.str());
 
   // start with an "empty" .dex IR
   dex_ir_ = std::make_shared<ir::DexFile>();
@@ -879,10 +890,17 @@ ir::String* Reader::ParseString(dex::u4 index) {
 void Reader::ParseInstructions(slicer::ArrayView<const dex::u2> code) {
   const dex::u2* ptr = code.begin();
   while (ptr < code.end()) {
+    std::stringstream str;
     auto dex_instr = dex::DecodeInstruction(ptr);
 
     dex::u4 index = dex::kNoIndex;
     dex::u4 index2 = dex::kNoIndex;
+    str << "[ParseInstructions] " << dex_instr.opcode;
+    str << " format: " << dex::GetFormatFromOpcode(dex_instr.opcode);
+    str << " index: " << GetIndexTypeFromOpcode(dex_instr.opcode);
+    str << " width: " << dex::GetWidthFromBytecode(ptr);
+    str << std::endl;
+    SLICER_LOG(str.str());
     switch (dex::GetFormatFromOpcode(dex_instr.opcode)) {
       case dex::k20bc:
       case dex::k21c:

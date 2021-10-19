@@ -20,6 +20,7 @@
 
 #include <array>
 #include <iomanip>
+#include <ostream>
 #include <sstream>
 
 namespace dex {
@@ -279,6 +280,18 @@ Instruction DecodeInstruction(const u2* bytecode) {
       dec.vC = bytecode[2];
       return dec;
     case k45cc: {
+      std::stringstream str;
+      str << "[DecodeInstruction - invoke polymorphic] " << std::hex;
+      str << ((uint16_t)((bytecode[0] >> 8) & 0xff)) << " ";
+      str << ((uint16_t)((bytecode[0] >> 0) & 0xff)) << " ";
+      str << ((uint16_t)((bytecode[1] >> 8) & 0xff)) << " ";
+      str << ((uint16_t)((bytecode[1] >> 0) & 0xff)) << " ";
+      str << ((uint16_t)((bytecode[2] >> 8) & 0xff)) << " ";
+      str << ((uint16_t)((bytecode[2] >> 0) & 0xff)) << " ";
+      str << ((uint16_t)((bytecode[3] >> 8) & 0xff)) << " ";
+      str << ((uint16_t)((bytecode[3] >> 0) & 0xff)) << " ";
+      str << std::endl;
+      SLICER_LOG(str.str());
       // AG op BBBB FEDC HHHH
       dec.vA = InstB(inst);  // This is labelled A in the spec.
       dec.vB = bytecode[1];  // vB meth@BBBB

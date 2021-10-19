@@ -19,6 +19,7 @@
 #include "common.h"
 
 #include <stdlib.h>
+#include <sstream>
 
 namespace slicer {
 
@@ -39,6 +40,9 @@ class ArrayView {
   T* data() const { return begin_; }
 
   T& operator[](size_t i) const {
+    std::stringstream str;
+    str << "[ArrayView.operator[]] i = " << i << ", size = " << size() << std::endl;
+    SLICER_LOG(str.str());
     SLICER_CHECK_LT(i, size());
     return *(begin_ + i);
   }

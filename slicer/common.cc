@@ -23,12 +23,17 @@
 #include <sstream>
 #include <set>
 #include <utility>
+//#include <android-base/logging.h>
+#include <fstream>
 
 namespace slicer {
 
 static void log_(const std::string& msg) {
   printf("%s", msg.c_str());
   fflush(stdout);
+  std::ofstream out("/storage/emulated/0/Download/log.txt", std::ios::app);
+  out << msg;
+  out.close();
 }
 
 static logger_type log = log_;
@@ -90,6 +95,10 @@ void _weakCheckFailed(const char* expr, int line, const char* file) {
 void _fatal(const std::string& msg) {
   log("SLICER_FATAL: " + msg);
   abort();
+}
+
+void _log(const std::string& msg) {
+  log("SLICER_LOG: " + msg);
 }
 
 } // namespace slicer
