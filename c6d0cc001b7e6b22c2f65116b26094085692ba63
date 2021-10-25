@@ -16,6 +16,23 @@
       "message": "PTAL, this is blocking Sorin\u0027s java.util.concurrent update and led to the reverts there (https://r.android.com/q/topic:revert-1856405-revert-1849420-openjdk11-j-u-c-merge-GXXAALPPMY-CBORNXROCD), thanks!",
       "revId": "c6d0cc001b7e6b22c2f65116b26094085692ba63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bf9f66c_e09367af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414522
+      },
+      "writtenOn": "2021-10-25T18:09:37Z",
+      "side": 1,
+      "message": "LGTM. Leaving +2 to Fabien",
+      "revId": "c6d0cc001b7e6b22c2f65116b26094085692ba63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
