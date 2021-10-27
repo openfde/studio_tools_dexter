@@ -16,6 +16,24 @@
       "message": "I am too late to weight in on the CL but in the future I would prefer we avoid building onto this ASSERT system. \n\nIt is tolerable to have it perform an abort(3) in the context of a CLI but for Apply Changes it brings down the whole app which is a major inconvenience.\n\nI intend to refactor slicer someday when I have time to properly surface errors and it will be easier if we don\u0027t keep on adding for feature to the CHECK system.",
       "revId": "4e34398042e1a0704192a8a2000be57e79a06946",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4544e0b9_f011e33d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1071150
+      },
+      "writtenOn": "2021-10-27T08:54:35Z",
+      "side": 1,
+      "message": "Thanks for sharing.\n\nHopefully this CL does not increase the difficulty in your longer term goal: it is just logging the values that triggered the abort()\u0027s already present. When your error propagation refactoring arrives, then being able log the values causing the problem should be win.",
+      "parentUuid": "47a1af84_344c0f00",
+      "revId": "4e34398042e1a0704192a8a2000be57e79a06946",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
