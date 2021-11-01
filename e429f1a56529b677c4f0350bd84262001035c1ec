@@ -16,6 +16,23 @@
       "message": "I\u0027m not sure if this change is desired, but I thought I\u0027d propose it as Python 3 is the version that is installed by default now.",
       "revId": "e429f1a56529b677c4f0350bd84262001035c1ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1b541e9_6c275d3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2021-11-01T19:16:46Z",
+      "side": 1,
+      "message": "I am unsure we should merge this CL. Although I think Python 3 is much better than Python 2, this is not solving an ongoing problem. \n\nOn the contrary, this is likely to break something somewhere.\n\nUnless moving to Python 3 gives us a neat gain I don\u0027t think it is worth taking the risk.",
+      "revId": "e429f1a56529b677c4f0350bd84262001035c1ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
