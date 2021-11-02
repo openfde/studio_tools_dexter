@@ -33,6 +33,24 @@
       "message": "I am unsure we should merge this CL. Although I think Python 3 is much better than Python 2, this is not solving an ongoing problem. \n\nOn the contrary, this is likely to break something somewhere.\n\nUnless moving to Python 3 gives us a neat gain I don\u0027t think it is worth taking the risk.",
       "revId": "e429f1a56529b677c4f0350bd84262001035c1ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b7dd6d_c32b931c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2021-11-02T08:09:59Z",
+      "side": 1,
+      "message": "OK, that\u0027s fine for me. Thank you for having a look at it.",
+      "parentUuid": "f1b541e9_6c275d3a",
+      "revId": "e429f1a56529b677c4f0350bd84262001035c1ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
