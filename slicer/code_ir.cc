@@ -449,7 +449,6 @@ Operand* CodeIr::GetRegC(const dex::Instruction& dex_instr) {
 
 Bytecode* CodeIr::DecodeBytecode(const dex::u2* ptr, dex::u4 offset) {
   auto dex_instr = dex::DecodeInstruction(ptr);
-
   auto instr = Alloc<Bytecode>();
   instr->opcode = dex_instr.opcode;
 
@@ -641,6 +640,9 @@ IndexedOperand* CodeIr::GetIndexedOperand(dex::InstructionIndexType index_type,
     case dex::kIndexMethodRef:
     case dex::kIndexMethodAndProtoRef:
       return Alloc<Method>(dex_ir->methods_map[index], index);
+
+    case dex::kIndexMethodHandleRef:
+      return Alloc<MethodHandle>(dex_ir->method_handles_map[index], index);
 
     default:
       std::stringstream ss;
