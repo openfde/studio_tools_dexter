@@ -16,6 +16,24 @@
       "message": "Is it not need by the unit tests as README points out?\n\n```\npython dexter/dexter_tests.py -cmd ../../out/host/linux-x86/bin/dexter -root testdata\n```",
       "revId": "7bc2c8ccf1db5bd95d471f52ecfe732b5722ff61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe2a9da_13365f15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1086749
+      },
+      "writtenOn": "2023-05-10T19:07:51Z",
+      "side": 1,
+      "message": "We dont run tests for it. Only use is https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:inspection/inspection/src/main/native/CMakeLists.txt",
+      "parentUuid": "e44d5596_b48e09b3",
+      "revId": "7bc2c8ccf1db5bd95d471f52ecfe732b5722ff61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
