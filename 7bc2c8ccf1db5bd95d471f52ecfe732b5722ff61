@@ -52,6 +52,24 @@
       "parentUuid": "0fe2a9da_13365f15",
       "revId": "7bc2c8ccf1db5bd95d471f52ecfe732b5722ff61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ebdbc50_f27958da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1086749
+      },
+      "writtenOn": "2023-05-10T20:47:17Z",
+      "side": 1,
+      "message": "This is a change for `androidx-main` branch of this project used *only* by `androidx-main` project. We make plan no development of dexter in this branch, we simply use it as a tool. In the future we will only cherry-pick changes to source based on need.",
+      "parentUuid": "574d807f_076fb12d",
+      "revId": "7bc2c8ccf1db5bd95d471f52ecfe732b5722ff61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
