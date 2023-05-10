@@ -34,6 +34,24 @@
       "parentUuid": "e44d5596_b48e09b3",
       "revId": "7bc2c8ccf1db5bd95d471f52ecfe732b5722ff61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "574d807f_076fb12d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-05-10T20:45:38Z",
+      "side": 1,
+      "message": "I still don\u0027t get it. How is `dexter/dexter_tests.py` going to run without the testdata?\n\nEven if they don\u0027t run automatically, these are still valuable unit tests.",
+      "parentUuid": "0fe2a9da_13365f15",
+      "revId": "7bc2c8ccf1db5bd95d471f52ecfe732b5722ff61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
