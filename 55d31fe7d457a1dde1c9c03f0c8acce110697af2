@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3fd3e13_e20ddaf2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1869221
+      },
+      "writtenOn": "2023-05-23T16:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cd32593_f970741c",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "55d31fe7d457a1dde1c9c03f0c8acce110697af2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58c84237_60186e09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1869221
+      },
+      "writtenOn": "2023-05-23T16:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78725cd2_8926b71d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "55d31fe7d457a1dde1c9c03f0c8acce110697af2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67e2a4d1_5ad3eebe",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-17T20:56:49Z",
       "side": 1,
       "message": "Same here. Need blank line between Body and tags.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "55d31fe7d457a1dde1c9c03f0c8acce110697af2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e16ff44_f2168ddb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1869221
+      },
+      "writtenOn": "2023-05-23T16:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67e2a4d1_5ad3eebe",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -100,6 +172,30 @@
       "writtenOn": "2023-05-17T20:56:49Z",
       "side": 1,
       "message": "Revert line deletion",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 33
+      },
+      "revId": "55d31fe7d457a1dde1c9c03f0c8acce110697af2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c38983_e7b23aa8",
+        "filename": "slicer/code_ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1869221
+      },
+      "writtenOn": "2023-05-23T16:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93cd58d5_9ad2982e",
       "range": {
         "startLine": 451,
         "startChar": 0,
