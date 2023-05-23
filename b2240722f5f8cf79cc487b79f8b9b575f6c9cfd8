@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46c98f6d_46e32134",
+        "filename": "slicer/code_ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1869221
+      },
+      "writtenOn": "2023-05-23T20:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf0208e5_97468b71",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 2
+      },
+      "revId": "b2240722f5f8cf79cc487b79f8b9b575f6c9cfd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "709b9d26_fa4b7c75",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c26dd616_501c9ad7",
+        "filename": "slicer/export/slicer/dex_ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1869221
+      },
+      "writtenOn": "2023-05-23T20:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "709b9d26_fa4b7c75",
+      "range": {
+        "startLine": 464,
+        "startChar": 31,
+        "endLine": 464,
+        "endChar": 32
+      },
+      "revId": "b2240722f5f8cf79cc487b79f8b9b575f6c9cfd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6bcdf38_e6ce3a8d",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-23T19:50:59Z",
       "side": 1,
       "message": "I know this comment is consistent with many of the other functions, but it doesn\u0027t add clarity to what\u0027s happening.\n\nConsider adding one more indicative of the index type, like `Writer::FilePointer` below:\n\n```\n// .dex IR node to file pointer (absolute offset)\n```",
+      "range": {
+        "startLine": 1154,
+        "startChar": 0,
+        "endLine": 1154,
+        "endChar": 55
+      },
+      "revId": "b2240722f5f8cf79cc487b79f8b9b575f6c9cfd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d202ed_8231a0b0",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1869221
+      },
+      "writtenOn": "2023-05-23T20:03:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b6bcdf38_e6ce3a8d",
       "range": {
         "startLine": 1154,
         "startChar": 0,
