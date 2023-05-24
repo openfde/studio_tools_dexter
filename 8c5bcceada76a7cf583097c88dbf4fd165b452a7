@@ -16,6 +16,24 @@
       "message": "The reason is kinda vague. `Reason for revert: print format is wrong`\n\nCould you have just fixed the print format instead of creating a whole revert for it? Or do you mean it broke the build?",
       "revId": "8c5bcceada76a7cf583097c88dbf4fd165b452a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a5f175f_e8dcf0e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1869221
+      },
+      "writtenOn": "2023-05-24T00:28:43Z",
+      "side": 1,
+      "message": "Sorry I rushed the revert, it caused a build breakage with this error:\n\n\"\ntools/dexter/dexter/dexter.cc:247:53: error: format specifies type \u0027unsigned long\u0027 but the argument has type \u0027size_t\u0027 (aka \u0027unsigned int\u0027) [-Werror,-Wformat]\n\nprintf(\" method_handle_ids_size : %lu\\n\", (size_t)reader.MethodHandles().size());\n~~~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n%zu\n\"\n\nI\u0027m updating this print to use %zu, but I didn\u0027t get any failures when building using %lu though, so I\u0027ll have to look to see how I can repo the failures when building locally with %lu so I can see that %zu fixes it",
+      "parentUuid": "c4bc3fe5_795f742e",
+      "revId": "8c5bcceada76a7cf583097c88dbf4fd165b452a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
