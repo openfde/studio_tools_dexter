@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4bc3fe5_795f742e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-05-24T00:18:38Z",
+      "side": 1,
+      "message": "The reason is kinda vague. `Reason for revert: print format is wrong`\n\nCould you have just fixed the print format instead of creating a whole revert for it? Or do you mean it broke the build?",
+      "revId": "8c5bcceada76a7cf583097c88dbf4fd165b452a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
