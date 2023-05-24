@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e0a893d_6a72cea7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1869221
+      },
+      "writtenOn": "2023-05-24T23:36:26Z",
+      "side": 1,
+      "message": "Sorry for the revert all. I fixed the printf statement on line 216 of dexter/dexter.cc",
+      "revId": "4454ef450c33305e163109a56cc10bb457dbef6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
