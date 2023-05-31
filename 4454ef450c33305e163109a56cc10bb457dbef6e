@@ -85,6 +85,24 @@
       "message": "Yes, so reviewers can see right away that it was reviewed and they can +2 it. Use \n\nReland: aosp/XXXXXX",
       "revId": "4454ef450c33305e163109a56cc10bb457dbef6e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "576b40cd_b7d616e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1869221
+      },
+      "writtenOn": "2023-05-31T23:30:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4474304_5a3d65c2",
+      "revId": "4454ef450c33305e163109a56cc10bb457dbef6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
