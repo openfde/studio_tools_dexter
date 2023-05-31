@@ -33,6 +33,23 @@
       "message": "Ping for code owners approval (Fabien or Noah)",
       "revId": "4454ef450c33305e163109a56cc10bb457dbef6e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1db8f60_6468ffc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-05-31T18:37:02Z",
+      "side": 1,
+      "message": "Is this a reland of a CL that broke the build? If yes it should be marked as such.",
+      "revId": "4454ef450c33305e163109a56cc10bb457dbef6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
