@@ -18,6 +18,7 @@
 
 #include "slicer/chronometer.h"
 #include "slicer/dex_bytecode.h"
+#include "slicer/dex_format.h"
 #include "slicer/dex_leb128.h"
 
 #include <assert.h>
@@ -29,12 +30,13 @@ namespace dex {
 
 Reader::Reader(const dex::u1* image, size_t size) : image_(image), size_(size) {
   // init the header reference
-  header_ = ptr<dex::Header>(0);
+  header_ = ptr<dex::HeaderV41>(0);
   ValidateHeader();
 
   // start with an "empty" .dex IR
   dex_ir_ = std::make_shared<ir::DexFile>();
   dex_ir_->magic = slicer::MemView(header_, sizeof(dex::Header::magic));
+  dex_ir_->header_size = header_->header_size;
 }
 
 slicer::ArrayView<const dex::ClassDef> Reader::ClassDefs() const {
@@ -1006,9 +1008,16 @@ void Reader::ValidateHeader() {
   // Known issue: For performance reasons the initial size_ passed to jvmti events might be an
   // estimate. b/72402467
   SLICER_CHECK_LE(header_->file_size, size_);
-  SLICER_CHECK_EQ(header_->header_size, sizeof(dex::Header));
+  SLICER_CHECK(
+      header_->header_size == sizeof(dex::Header) ||
+      header_->header_size == sizeof(dex::HeaderV41));
   SLICER_CHECK_EQ(header_->endian_tag, dex::kEndianConstant);
   SLICER_CHECK_EQ(header_->data_size % 4, 0);
+
+  if (header_->header_size == sizeof(dex::HeaderV41)) {
+    image_ -= header_->container_off;
+    size_ = header_->container_size;
+  }
 
   // Known issue: The fields might be slighly corrupted b/65452964
   // SLICER_CHECK_LE(header_->data_off + header_->data_size, size_);
@@ -1021,7 +1030,8 @@ void Reader::ValidateHeader() {
   SLICER_CHECK_EQ(header_->field_ids_off % 4, 0);
   SLICER_CHECK_EQ(header_->method_ids_off % 4, 0);
   SLICER_CHECK_EQ(header_->class_defs_off % 4, 0);
-  SLICER_CHECK(header_->map_off >= header_->data_off && header_->map_off < size_);
+  SLICER_CHECK_GE(header_->map_off, header_->data_off);
+  SLICER_CHECK_LT(header_->map_off, size_);
   SLICER_CHECK_EQ(header_->link_size, 0);
   SLICER_CHECK_EQ(header_->link_off, 0);
   SLICER_CHECK_EQ(header_->data_off % 4, 0);
