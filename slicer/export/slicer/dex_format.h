@@ -145,6 +145,22 @@ constexpr int DBG_LINE_RANGE = 15;
 
 // "header_item"
 struct Header {
+  static constexpr size_t kSizeOfV40 = 0x70;  // Same as all previous dex versions.
+  static constexpr size_t kSizeOfV41 = 0x78;  // Added container_{size,off} fields.
+                                              // See http://go/dex-container-format
+  static constexpr size_t kSizeOfLatest = kSizeOfV41;
+
+  u4 ContainerSize() const {
+    return header_size >= kSizeOfV41 ? container_size : file_size;
+  }
+  u4 ContainerOff() const {
+    return header_size >= kSizeOfV41 ? container_off : 0;
+  }
+  void SetContainer(u4 off, u4 size) {
+    container_off = off;
+    container_size = size;
+  }
+
   u1 magic[8];
   u4 checksum;
   u1 signature[kSHA1DigestLen];
@@ -168,6 +184,10 @@ struct Header {
   u4 class_defs_off;
   u4 data_size;
   u4 data_off;
+
+ private:
+  u4 container_size;
+  u4 container_off;
 };
 
 // "map_item"

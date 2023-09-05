@@ -226,7 +226,7 @@ static void CopySection(const T& section, dex::u1* image, dex::u4 image_size) {
   SLICER_CHECK_GT(section.ItemsCount(), 0);
   dex::u4 offset = section.SectionOffset();
   dex::u4 size = section.size();
-  SLICER_CHECK_GE(offset, sizeof(dex::Header));
+  SLICER_CHECK_GE(offset, dex::Header::kSizeOfLatest);
   SLICER_CHECK_LE(offset + size, image_size);
 
   ::memcpy(image + offset, section.data(), size);
@@ -258,7 +258,7 @@ dex::u1* Writer::CreateImage(Allocator* allocator, size_t* new_image_size) {
 
   // allocate the image and index sections
   // (they will be back-filled)
-  offset += sizeof(dex::Header);
+  offset += dex::Header::kSizeOfLatest;
   offset += dex_->string_ids.Init(offset, dex_ir_->strings.size());
   offset += dex_->type_ids.Init(offset, dex_ir_->types.size());
   offset += dex_->proto_ids.Init(offset, dex_ir_->protos.size());
@@ -304,7 +304,7 @@ dex::u1* Writer::CreateImage(Allocator* allocator, size_t* new_image_size) {
   memset(image, 0, image_size);
 
   // finally, back-fill the header
-  SLICER_CHECK_GT(image_size, sizeof(dex::Header));
+  SLICER_CHECK_GT(image_size, dex::Header::kSizeOfLatest);
 
   dex::Header* header = reinterpret_cast<dex::Header*>(image + 0);
 
@@ -312,7 +312,7 @@ dex::u1* Writer::CreateImage(Allocator* allocator, size_t* new_image_size) {
   memcpy(header->magic, dex_ir_->magic.ptr(), dex_ir_->magic.size());
 
   header->file_size = image_size;
-  header->header_size = sizeof(dex::Header);
+  header->header_size = dex::Header::kSizeOfV40;
   header->endian_tag = dex::kEndianConstant;
 
   header->link_size = 0;
@@ -333,6 +333,17 @@ dex::u1* Writer::CreateImage(Allocator* allocator, size_t* new_image_size) {
   header->class_defs_off = dex_->class_defs.SectionOffset();
   header->data_size = image_size - data_offset;
   header->data_off = data_offset;
+
+  // Write V41 header fields.
+  const dex::u1 kV41Magic[] = {'d', 'e', 'x', '\n', '0', '4', '1', '\0'};
+  int res = memcmp(header->magic, kV41Magic, sizeof(kV41Magic));
+  SLICER_CHECK_LE(res, 0);  // We expect to see DEX V41 or older.
+  if (res >= 0) {  // DEX V41 or newer.
+    header->header_size = dex::Header::kSizeOfV41;
+    header->data_size = 0;
+    header->data_off = 0;
+    header->SetContainer(0, header->file_size);
+  }
 
   // copy the individual sections to the final image
   CopySection(dex_->string_ids, image, image_size);
@@ -384,7 +395,7 @@ dex::u4 Writer::CreateStringDataSection(dex::u4 section_offset) {
 template <class T>
 static void AddMapItem(const T& section, std::vector<dex::MapItem>& items) {
   if (section.ItemsCount() > 0) {
-    SLICER_CHECK_GE(section.SectionOffset(), sizeof(dex::Header));
+    SLICER_CHECK_GE(section.SectionOffset(), dex::Header::kSizeOfV40);
     dex::MapItem map_item = {};
     map_item.type = section.MapEntryType();
     map_item.size = section.ItemsCount();
