@@ -258,7 +258,7 @@ dex::u1* Writer::CreateImage(Allocator* allocator, size_t* new_image_size) {
 
   // allocate the image and index sections
   // (they will be back-filled)
-  offset += sizeof(dex::Header);
+  offset += sizeof(dex::HeaderV41);
   offset += dex_->string_ids.Init(offset, dex_ir_->strings.size());
   offset += dex_->type_ids.Init(offset, dex_ir_->types.size());
   offset += dex_->proto_ids.Init(offset, dex_ir_->protos.size());
@@ -306,13 +306,13 @@ dex::u1* Writer::CreateImage(Allocator* allocator, size_t* new_image_size) {
   // finally, back-fill the header
   SLICER_CHECK_GT(image_size, sizeof(dex::Header));
 
-  dex::Header* header = reinterpret_cast<dex::Header*>(image + 0);
+  dex::HeaderV41* header = reinterpret_cast<dex::HeaderV41*>(image + 0);
 
   // magic signature
   memcpy(header->magic, dex_ir_->magic.ptr(), dex_ir_->magic.size());
 
   header->file_size = image_size;
-  header->header_size = sizeof(dex::Header);
+  header->header_size = dex_ir_->header_size;
   header->endian_tag = dex::kEndianConstant;
 
   header->link_size = 0;
@@ -333,6 +333,12 @@ dex::u1* Writer::CreateImage(Allocator* allocator, size_t* new_image_size) {
   header->class_defs_off = dex_->class_defs.SectionOffset();
   header->data_size = image_size - data_offset;
   header->data_off = data_offset;
+  if (header->header_size == sizeof(HeaderV41)) {
+    header->data_size = 0;
+    header->data_off = 0;
+    header->container_size = header->file_size;
+    header->container_off = 0;
+  }
 
   // copy the individual sections to the final image
   CopySection(dex_->string_ids, image, image_size);

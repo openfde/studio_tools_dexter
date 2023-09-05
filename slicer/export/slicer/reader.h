@@ -139,7 +139,7 @@ class Reader {
   size_t size_;
 
   // .dex image header
-  const dex::Header* header_;
+  const dex::HeaderV41* header_;
 
   // .dex IR associated with the reader
   std::shared_ptr<ir::DexFile> dex_ir_;

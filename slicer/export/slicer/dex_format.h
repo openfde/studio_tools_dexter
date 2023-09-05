@@ -170,6 +170,11 @@ struct Header {
   u4 data_off;
 };
 
+struct HeaderV41 : public Header {
+  u4 container_size;
+  u4 container_off;
+};
+
 // "map_item"
 struct MapItem {
   u2 type;

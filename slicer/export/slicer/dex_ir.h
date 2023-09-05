@@ -410,6 +410,7 @@ struct DexFile {
 
   // original .dex header "magic" signature
   slicer::MemView magic;
+  size_t header_size;
 
   // keep track of the used index values
   // (so we can easily allocate new ones)
