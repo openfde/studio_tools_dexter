@@ -23,6 +23,11 @@
 
 namespace dex {
 
+int Header::GetVersion() const {
+  const char* version = reinterpret_cast<const char*>(magic + 4);
+  return version[3] == '\0' ? atoi(version) : 0;
+}
+
 // Compute the DEX file checksum for a memory-mapped DEX file
 u4 ComputeChecksum(const Header* header) {
   const u1* start = reinterpret_cast<const u1*>(header);
