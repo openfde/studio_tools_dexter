@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "645a9f35_91f58d24",
+        "filename": "OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-09-06T22:23:56Z",
+      "side": 1,
+      "message": "Thinking about it, because dexer is production code for the Android Studio team (Live Edit and Apply Changes reply 100% on it), I would be more comfortable if we wait a few CLs until we add someone here.",
+      "parentUuid": "754292be_2cad75db",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 19
+      },
+      "revId": "f06ed7638cbb0fc4002ad6c553b61f0ce7bb85f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09e293da_e81fe1cd",
         "filename": "slicer/export/slicer/dex_format.h",
         "patchSetId": 2
@@ -37,6 +61,29 @@
       "writtenOn": "2023-09-05T21:00:00Z",
       "side": 1,
       "message": "I don\u0027t think this is a good way to support these new fields. If you check reader.cc line 32, you see\n\n```\nheader_ \u003d ptr\u003cdex::Header\u003e(0);\n```\n\nwhich mean we introduce a struct with field pointing to random values or even out of the read buffer.",
+      "range": {
+        "startLine": 173,
+        "startChar": 7,
+        "endLine": 173,
+        "endChar": 16
+      },
+      "revId": "f06ed7638cbb0fc4002ad6c553b61f0ce7bb85f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c054484_e4263517",
+        "filename": "slicer/export/slicer/dex_format.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-09-06T22:23:56Z",
+      "side": 1,
+      "message": "I think we should keep the Header struct. But the new fields should be private, accessed via getter. And the getter should check that the header size will make the reader now overrun the buffer.",
       "range": {
         "startLine": 173,
         "startChar": 7,
