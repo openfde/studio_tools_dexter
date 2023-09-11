@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "572ec582_c4566524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1261281
+      },
+      "writtenOn": "2023-09-11T17:06:21Z",
+      "side": 1,
+      "message": "Hi David,\n\nObserved this change(patch set 2) is causing uibench jank regressions\n\nhttps://screenshot.googleplex.com/8ZBiBrEAAMqUsX2\n\nhttps://crystalball-presubmit.corp.google.com/dashboard/I01200010196292068?change_number\u003d2740254\u0026host\u003dandroid-review.googlesource.com\u0026patchset\u003d2\n\nhttps://crystalball-presubmit.corp.google.com/dashboard/I92700010196302372?change_number\u003d2740254\u0026host\u003dandroid-review.googlesource.com\u0026patchset\u003d2\n\nPlease fix these regression before merging this change.",
+      "revId": "f06ed7638cbb0fc4002ad6c553b61f0ce7bb85f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "754292be_2cad75db",
         "filename": "OWNERS",
         "patchSetId": 2
