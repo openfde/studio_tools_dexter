@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd242924_98e80661",
+        "filename": "OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-09-20T14:37:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "645a9f35_91f58d24",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 19
+      },
+      "revId": "f06ed7638cbb0fc4002ad6c553b61f0ce7bb85f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09e293da_e81fe1cd",
@@ -128,6 +152,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14224345_efba6317",
+        "filename": "slicer/export/slicer/dex_format.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-09-20T14:37:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09e293da_e81fe1cd",
+      "range": {
+        "startLine": 173,
+        "startChar": 7,
+        "endLine": 173,
+        "endChar": 16
+      },
+      "revId": "f06ed7638cbb0fc4002ad6c553b61f0ce7bb85f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2544b503_c14d1b20",
+        "filename": "slicer/export/slicer/dex_format.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-09-20T14:37:39Z",
+      "side": 1,
+      "message": "Done.  I don\u0027t feel comfortable changing the `sizeof(Header)` as it is hard to find all code the might rely on it.  But I will leave that call up to you.",
+      "parentUuid": "5c054484_e4263517",
+      "range": {
+        "startLine": 173,
+        "startChar": 7,
+        "endLine": 173,
+        "endChar": 16
+      },
+      "revId": "f06ed7638cbb0fc4002ad6c553b61f0ce7bb85f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1ad2960_f617338f",
@@ -151,6 +223,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a05e918_04a2f686",
+        "filename": "slicer/export/slicer/dex_format.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-09-20T14:37:39Z",
+      "side": 1,
+      "message": "I would like to have working implementation before I pushing new dex spec.",
+      "parentUuid": "f1ad2960_f617338f",
+      "range": {
+        "startLine": 174,
+        "startChar": 5,
+        "endLine": 174,
+        "endChar": 19
+      },
+      "revId": "f06ed7638cbb0fc4002ad6c553b61f0ce7bb85f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "caaee02e_ba1199c9",
@@ -164,6 +260,30 @@
       "writtenOn": "2023-09-05T21:00:00Z",
       "side": 1,
       "message": "Not sure we should propagate header size from the header. The IR is more interested in a header version which we could represent with an enum.",
+      "range": {
+        "startLine": 413,
+        "startChar": 9,
+        "endLine": 413,
+        "endChar": 20
+      },
+      "revId": "f06ed7638cbb0fc4002ad6c553b61f0ce7bb85f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "217ab06a_5153a4a4",
+        "filename": "slicer/export/slicer/dex_ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-09-20T14:37:39Z",
+      "side": 1,
+      "message": "Done (removed)",
+      "parentUuid": "caaee02e_ba1199c9",
       "range": {
         "startLine": 413,
         "startChar": 9,
