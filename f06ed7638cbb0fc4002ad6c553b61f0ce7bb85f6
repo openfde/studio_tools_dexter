@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4828621_5c5219fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1261281
+      },
+      "writtenOn": "2023-09-25T20:16:03Z",
+      "side": 1,
+      "message": "Hi David,\n\nOn latest patch set 4 we see pinner regression\n\nhttps://screenshot.googleplex.com/4TDSLbQyhjsaQvB\n\nhttps://crystalball-presubmit.corp.google.com/dashboard/I21500010201034280?change_number\u003d2740254\u0026host\u003dandroid-review.googlesource.com\u0026patchset\u003d4\n\nRefer - http://go/pinner-guide\n\nPlease fix this regression before merging",
+      "parentUuid": "1a4cf8ad_d6ad90ff",
+      "revId": "f06ed7638cbb0fc4002ad6c553b61f0ce7bb85f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "754292be_2cad75db",
         "filename": "OWNERS",
         "patchSetId": 2
