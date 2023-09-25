@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cacdeb3b_fea96909",
+        "filename": "slicer/export/slicer/dex_format.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-09-25T19:52:28Z",
+      "side": 1,
+      "message": "At the mimimum, add a comment to link to `go/dex-container-format`",
+      "parentUuid": "cff27047_9b5212eb",
+      "range": {
+        "startLine": 149,
+        "startChar": 54,
+        "endLine": 149,
+        "endChar": 74
+      },
+      "revId": "db0c3fbb5e6ea518e13cd883ac7722eae931baa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e08cb16_b712f943",
         "filename": "slicer/reader.cc",
         "patchSetId": 4
