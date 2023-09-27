@@ -88,6 +88,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab0ee686_622c587b",
+        "filename": "slicer/export/slicer/dex_format.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-09-27T15:00:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9a094ad_2971e6b7",
+      "range": {
+        "startLine": 149,
+        "startChar": 26,
+        "endLine": 149,
+        "endChar": 36
+      },
+      "revId": "db0c3fbb5e6ea518e13cd883ac7722eae931baa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a489b40_e6056cf9",
+        "filename": "slicer/export/slicer/dex_format.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-09-27T15:00:51Z",
+      "side": 1,
+      "message": "Yes, we will make it of the official spec there.",
+      "parentUuid": "cacdeb3b_fea96909",
+      "range": {
+        "startLine": 149,
+        "startChar": 54,
+        "endLine": 149,
+        "endChar": 74
+      },
+      "revId": "db0c3fbb5e6ea518e13cd883ac7722eae931baa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e08cb16_b712f943",
@@ -101,6 +149,30 @@
       "writtenOn": "2023-09-25T19:25:43Z",
       "side": 1,
       "message": "nit: Add a comment above\n\n```\n// Check that we support this version of dex header\n```",
+      "range": {
+        "startLine": 1009,
+        "startChar": 2,
+        "endLine": 1009,
+        "endChar": 14
+      },
+      "revId": "db0c3fbb5e6ea518e13cd883ac7722eae931baa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e10a92f0_5a784077",
+        "filename": "slicer/reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-09-27T15:00:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e08cb16_b712f943",
       "range": {
         "startLine": 1009,
         "startChar": 2,
@@ -134,6 +206,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1c9c1c5_909ad0e7",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-09-27T15:00:51Z",
+      "side": 1,
+      "message": "That does not work.  We can write V40, so so CHECK against V41 size would fail.",
+      "parentUuid": "1cf4af76_952b21a5",
+      "range": {
+        "startLine": 229,
+        "startChar": 39,
+        "endLine": 229,
+        "endChar": 49
+      },
+      "revId": "db0c3fbb5e6ea518e13cd883ac7722eae931baa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef5f2a1b_29677013",
@@ -157,6 +253,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c7d9e43_c0390e41",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-09-27T15:00:51Z",
+      "side": 1,
+      "message": "It is not much simpler, but it should work too.",
+      "parentUuid": "ef5f2a1b_29677013",
+      "range": {
+        "startLine": 314,
+        "startChar": 32,
+        "endLine": 314,
+        "endChar": 66
+      },
+      "revId": "db0c3fbb5e6ea518e13cd883ac7722eae931baa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4178c9fc_3fcd22bf",
@@ -170,6 +290,30 @@
       "writtenOn": "2023-09-25T19:25:43Z",
       "side": 1,
       "message": "These should be in `dex_format` translation unit.",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 74
+      },
+      "revId": "db0c3fbb5e6ea518e13cd883ac7722eae931baa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d5f152_9efbdb3e",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-09-27T15:00:51Z",
+      "side": 1,
+      "message": "It is a local, not a field.  I can make it non-static.",
+      "parentUuid": "4178c9fc_3fcd22bf",
       "range": {
         "startLine": 315,
         "startChar": 0,
