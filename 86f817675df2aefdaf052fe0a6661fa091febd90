@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9237d1d0_c75c17b2",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-12T21:27:32Z",
+      "side": 1,
+      "message": "I don\u0027t follow.  My intent was to output the same version as the input.  This isn\u0027t the case in this CL?",
+      "parentUuid": "4b0d09ef_0c31dda6",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 261,
+        "endChar": 39
+      },
+      "revId": "86f817675df2aefdaf052fe0a6661fa091febd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c0e1f6c_f5259c55",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-10-12T19:00:32Z",
       "side": 1,
       "message": "dex_ir_-\u003eheader_size",
+      "range": {
+        "startLine": 307,
+        "startChar": 30,
+        "endLine": 307,
+        "endChar": 56
+      },
+      "revId": "86f817675df2aefdaf052fe0a6661fa091febd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec5fcca0_5cdbb56f",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-12T21:27:32Z",
+      "side": 1,
+      "message": "As per your previous request `dex_ir_` does not have `header_size`.\n\nThe values here as conservative and should work though as is.",
+      "parentUuid": "3c0e1f6c_f5259c55",
       "range": {
         "startLine": 307,
         "startChar": 30,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc6e3e68_0990271c",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-12T21:27:32Z",
+      "side": 1,
+      "message": "...and v40 will pass the CHECK, right?",
+      "parentUuid": "6f5e0cab_b27612a5",
+      "range": {
+        "startLine": 340,
+        "startChar": 2,
+        "endLine": 340,
+        "endChar": 26
+      },
+      "revId": "86f817675df2aefdaf052fe0a6661fa091febd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17fea840_b0c50964",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-10-12T19:00:32Z",
       "side": 1,
       "message": "Here too, likely:\n\n```\ndex_ir_-\u003eheader_size\n```",
+      "range": {
+        "startLine": 398,
+        "startChar": 45,
+        "endLine": 398,
+        "endChar": 68
+      },
+      "revId": "86f817675df2aefdaf052fe0a6661fa091febd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa46defc_6e318ebf",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-12T21:27:32Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "17fea840_b0c50964",
       "range": {
         "startLine": 398,
         "startChar": 45,
