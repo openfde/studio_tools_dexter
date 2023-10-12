@@ -16,6 +16,115 @@
       "message": "PTAL",
       "revId": "86f817675df2aefdaf052fe0a6661fa091febd90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eafee43_50893051",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-12T19:00:32Z",
+      "side": 1,
+      "message": "Sorry, forgot to press `send`.",
+      "revId": "86f817675df2aefdaf052fe0a6661fa091febd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b0d09ef_0c31dda6",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-12T19:00:32Z",
+      "side": 1,
+      "message": "I read more into slicer architecture and I must backtrack on my previous advice. It may break some of our tools if we always issue a v41 header. For example, we run slicer on pre API 35 devices. Down to API 30. Art returns a dex, we [transform](https://cs.android.com/android-studio/platform/tools/base/+/mirror-goog-studio-main:deploy/agent/native/transform/hook_transform.cc) it with slicer, and re-upload it with JVMTI. I am concerned that changing the header may break these older ART versions. I am not sure how the parsing is done and they may blow up if they gave us a v40 and we upload a v41.\n\nAll that to say that if the ir has v40, we should issue a v40. If the ir was v41, we should issue a v41 header.\n\n```\noffset +\u003d dex_ir_-\u003eheader_size\n```",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 261,
+        "endChar": 39
+      },
+      "revId": "86f817675df2aefdaf052fe0a6661fa091febd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c0e1f6c_f5259c55",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-12T19:00:32Z",
+      "side": 1,
+      "message": "dex_ir_-\u003eheader_size",
+      "range": {
+        "startLine": 307,
+        "startChar": 30,
+        "endLine": 307,
+        "endChar": 56
+      },
+      "revId": "86f817675df2aefdaf052fe0a6661fa091febd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f5e0cab_b27612a5",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-12T19:00:32Z",
+      "side": 1,
+      "message": "This may not be true. We run slicer on device. If the device is pre-API34, we will get a v40 in the ir.",
+      "range": {
+        "startLine": 340,
+        "startChar": 2,
+        "endLine": 340,
+        "endChar": 26
+      },
+      "revId": "86f817675df2aefdaf052fe0a6661fa091febd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17fea840_b0c50964",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-12T19:00:32Z",
+      "side": 1,
+      "message": "Here too, likely:\n\n```\ndex_ir_-\u003eheader_size\n```",
+      "range": {
+        "startLine": 398,
+        "startChar": 45,
+        "endLine": 398,
+        "endChar": 68
+      },
+      "revId": "86f817675df2aefdaf052fe0a6661fa091febd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a97db21e_57350ba5",
+        "filename": "slicer/export/slicer/dex_format.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-12T19:00:32Z",
+      "side": 1,
+      "message": "nit: Missing CR",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 3
+      },
+      "revId": "e2b3678d0c6b0a25bdbb238425ad2a925d5dc2a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c804aa_2efd66f6",
+        "filename": "slicer/export/slicer/dex_format.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-12T19:00:32Z",
+      "side": 1,
+      "message": "nit: Missing CR",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 3
+      },
+      "revId": "e2b3678d0c6b0a25bdbb238425ad2a925d5dc2a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
