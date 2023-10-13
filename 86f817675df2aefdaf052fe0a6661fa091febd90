@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e561b034_5c88a69f",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-13T13:34:17Z",
+      "side": 1,
+      "message": "(the line reserves space, but we will not use it all for \u003c\u003dV40)",
+      "parentUuid": "9237d1d0_c75c17b2",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 261,
+        "endChar": 39
+      },
+      "revId": "86f817675df2aefdaf052fe0a6661fa091febd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c0e1f6c_f5259c55",
