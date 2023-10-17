@@ -156,6 +156,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c617377_8943fe2f",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-17T16:54:49Z",
+      "side": 1,
+      "message": "1/ No, I don\u0027t think we should have extra bytes in there.\n\n2/ Header size does not belong in the IR. But we have the magic number which is enough to tell us if the ART VR which issued the dex knows about v41 or not. Just to elaborate, my only concern here is avoiding issuing a `v41` header when the original had a `v40` (which potentially the dex emitting VM does not understand).",
+      "parentUuid": "46b56197_c5a5d02e",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 261,
+        "endChar": 39
+      },
+      "revId": "86f817675df2aefdaf052fe0a6661fa091febd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c0e1f6c_f5259c55",
         "filename": "slicer/writer.cc",
         "patchSetId": 6

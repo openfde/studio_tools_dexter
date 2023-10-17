@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7596a187_2c9dada6",
+        "filename": "slicer/dex_format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-17T16:54:49Z",
+      "side": 1,
+      "message": "```\n// The expected format of the magic number is dex\\nXXX\\0 where XXX are digits. We extract this value\n```",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "254c3cdc828a5f58c98017cae59ca623d5e92c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a3cfa99_2524b7ca",
+        "filename": "slicer/dex_format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-17T16:54:49Z",
+      "side": 1,
+      "message": "u4",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 3
+      },
+      "revId": "254c3cdc828a5f58c98017cae59ca623d5e92c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a55a7fc_759637aa",
+        "filename": "slicer/dex_format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-17T16:54:49Z",
+      "side": 1,
+      "message": "`atoi` is unsafe. Use `strtonum`. Also, we need an assert to avoid silently returning 0.",
+      "range": {
+        "startLine": 28,
+        "startChar": 30,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "254c3cdc828a5f58c98017cae59ca623d5e92c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a5cea78_261b2ae3",
+        "filename": "slicer/export/slicer/dex_format.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-17T16:54:49Z",
+      "side": 1,
+      "message": "```\n// Parse magic number and extract the version integer. E.g.: `dex\\n123\\0` returns `123`. Returns 0 upon failure.\n```",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 25
+      },
+      "revId": "254c3cdc828a5f58c98017cae59ca623d5e92c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7b697ed_b306ad80",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-17T16:54:49Z",
+      "side": 1,
+      "message": "Same comment as l338",
+      "range": {
+        "startLine": 314,
+        "startChar": 27,
+        "endLine": 314,
+        "endChar": 29
+      },
+      "revId": "254c3cdc828a5f58c98017cae59ca623d5e92c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4537e267_4c188432",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-17T16:54:49Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the right test. We want to check if `version \u003d\u003d 41`. 0 is only returned if `GetVersion` failed in `atoi`.",
+      "range": {
+        "startLine": 317,
+        "startChar": 24,
+        "endLine": 317,
+        "endChar": 31
+      },
+      "revId": "254c3cdc828a5f58c98017cae59ca623d5e92c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e48550_fb94d3d5",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-17T16:54:49Z",
+      "side": 1,
+      "message": "Please use a constant, and have it defined in `dex_format.h`.",
+      "range": {
+        "startLine": 338,
+        "startChar": 17,
+        "endLine": 338,
+        "endChar": 19
+      },
+      "revId": "254c3cdc828a5f58c98017cae59ca623d5e92c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
