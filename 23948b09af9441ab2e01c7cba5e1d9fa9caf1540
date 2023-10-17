@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf0d0dd_ccb310f3",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-17T16:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aa5139b_9151ba4b",
+      "range": {
+        "startLine": 338,
+        "startChar": 2,
+        "endLine": 338,
+        "endChar": 73
+      },
+      "revId": "23948b09af9441ab2e01c7cba5e1d9fa9caf1540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2d0ee93_3c1147bb",
@@ -108,6 +132,30 @@
       "writtenOn": "2023-10-17T02:15:03Z",
       "side": 1,
       "message": "nit: Move this to l315, it is not obvious that the field is overwritten here.",
+      "range": {
+        "startLine": 342,
+        "startChar": 4,
+        "endLine": 342,
+        "endChar": 48
+      },
+      "revId": "23948b09af9441ab2e01c7cba5e1d9fa9caf1540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69cbbbc0_88fddfb3",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-17T16:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2d0ee93_3c1147bb",
       "range": {
         "startLine": 342,
         "startChar": 4,

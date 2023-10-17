@@ -130,6 +130,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46b56197_c5a5d02e",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-17T16:29:47Z",
+      "side": 1,
+      "message": "I think the extra padding will be at after the v40 header and before data, right?  Which sounds fine?\n\nOr we can go back to my original approach and preserve the `header_size` in the IR.",
+      "parentUuid": "56ea72ef_d47400ea",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 261,
+        "endChar": 39
+      },
+      "revId": "86f817675df2aefdaf052fe0a6661fa091febd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c0e1f6c_f5259c55",
