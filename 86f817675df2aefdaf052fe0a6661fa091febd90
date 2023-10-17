@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56ea72ef_d47400ea",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-17T02:15:03Z",
+      "side": 1,
+      "message": "Ok, I see. But there is still a problem. We calculate space via `offset`, allocate it, and the size is returned to the caller via `image_size`. \n\nIf you reserve enough for v41 header but only write v40, `Dexter::CreateNewImage` will write less than reserved which will leave unused space filled with zeros at the end.\n\nYou need to fix `image_size`.",
+      "parentUuid": "e561b034_5c88a69f",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 261,
+        "endChar": 39
+      },
+      "revId": "86f817675df2aefdaf052fe0a6661fa091febd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c0e1f6c_f5259c55",
         "filename": "slicer/writer.cc",
         "patchSetId": 6

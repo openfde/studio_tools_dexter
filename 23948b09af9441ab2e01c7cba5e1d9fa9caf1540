@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0f9ebe1_465f1877",
+        "filename": "slicer/reader.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-17T02:15:03Z",
+      "side": 1,
+      "message": "nit: Maybe cleaner to use Header-\u003eGetMagic?",
+      "range": {
+        "startLine": 1010,
+        "startChar": 0,
+        "endLine": 1012,
+        "endChar": 53
+      },
+      "revId": "23948b09af9441ab2e01c7cba5e1d9fa9caf1540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d42b8d91_843a2a97",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-17T02:15:03Z",
+      "side": 1,
+      "message": "I maintain that this should be in `dex_format.h` so we can reuse it later. \n\nnit: You could have a `dex:Header` function which abstracts aways this memcmp with GetMagic() which would return an `u8` and we could compare version without `memcmp` using a simple `\u003d\u003d`.",
+      "range": {
+        "startLine": 338,
+        "startChar": 2,
+        "endLine": 338,
+        "endChar": 73
+      },
+      "revId": "23948b09af9441ab2e01c7cba5e1d9fa9caf1540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2d0ee93_3c1147bb",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-17T02:15:03Z",
+      "side": 1,
+      "message": "nit: Move this to l315, it is not obvious that the field is overwritten here.",
+      "range": {
+        "startLine": 342,
+        "startChar": 4,
+        "endLine": 342,
+        "endChar": 48
+      },
+      "revId": "23948b09af9441ab2e01c7cba5e1d9fa9caf1540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
