@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "863db31d_f6714ecf",
+        "filename": "slicer/reader.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-17T02:52:27Z",
+      "side": 1,
+      "message": "Disregard. This is ok.",
+      "parentUuid": "b0f9ebe1_465f1877",
+      "range": {
+        "startLine": 1010,
+        "startChar": 0,
+        "endLine": 1012,
+        "endChar": 53
+      },
+      "revId": "23948b09af9441ab2e01c7cba5e1d9fa9caf1540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d42b8d91_843a2a97",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-17T02:15:03Z",
       "side": 1,
       "message": "I maintain that this should be in `dex_format.h` so we can reuse it later. \n\nnit: You could have a `dex:Header` function which abstracts aways this memcmp with GetMagic() which would return an `u8` and we could compare version without `memcmp` using a simple `\u003d\u003d`.",
+      "range": {
+        "startLine": 338,
+        "startChar": 2,
+        "endLine": 338,
+        "endChar": 73
+      },
+      "revId": "23948b09af9441ab2e01c7cba5e1d9fa9caf1540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa5139b_9151ba4b",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-17T02:52:27Z",
+      "side": 1,
+      "message": "My mistake, the method cannot be in `dex::Header` for this purpose. You can put it in `DexFile` instead. \n\nAlso the magic `dex\\n041\\0` should be in `dex_format.h`.",
+      "parentUuid": "d42b8d91_843a2a97",
       "range": {
         "startLine": 338,
         "startChar": 2,
