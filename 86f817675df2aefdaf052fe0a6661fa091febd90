@@ -178,6 +178,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d02a1803_b560e0ac",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-18T11:23:04Z",
+      "side": 1,
+      "message": "But we can not issue v41 header when the original had v40.  We copy the magic as-is.\n\nI don\u0027t understand the concern.  Are you worried about the memory overhead of the 4 bytes?",
+      "parentUuid": "8c617377_8943fe2f",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 261,
+        "endChar": 39
+      },
+      "revId": "86f817675df2aefdaf052fe0a6661fa091febd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c0e1f6c_f5259c55",

@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc82a4fe_b9e70016",
+        "filename": "slicer/dex_format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-18T11:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7596a187_2c9dada6",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "254c3cdc828a5f58c98017cae59ca623d5e92c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "029cf33f_dab42289",
+        "filename": "slicer/dex_format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-18T11:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a3cfa99_2524b7ca",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 3
+      },
+      "revId": "254c3cdc828a5f58c98017cae59ca623d5e92c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a55a7fc_759637aa",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-10-17T16:54:49Z",
       "side": 1,
       "message": "`atoi` is unsafe. Use `strtonum`. Also, we need an assert to avoid silently returning 0.",
+      "range": {
+        "startLine": 28,
+        "startChar": 30,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "254c3cdc828a5f58c98017cae59ca623d5e92c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81dae70c_d14df183",
+        "filename": "slicer/dex_format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-18T11:23:04Z",
+      "side": 1,
+      "message": "Done (I think `strtonum` does not exist?)",
+      "parentUuid": "8a55a7fc_759637aa",
       "range": {
         "startLine": 28,
         "startChar": 30,
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad4e06ea_6130e73f",
+        "filename": "slicer/export/slicer/dex_format.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-18T11:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a5cea78_261b2ae3",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 25
+      },
+      "revId": "254c3cdc828a5f58c98017cae59ca623d5e92c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7b697ed_b306ad80",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-10-17T16:54:49Z",
       "side": 1,
       "message": "Same comment as l338",
+      "range": {
+        "startLine": 314,
+        "startChar": 27,
+        "endLine": 314,
+        "endChar": 29
+      },
+      "revId": "254c3cdc828a5f58c98017cae59ca623d5e92c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a903808f_b62f1028",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-18T11:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7b697ed_b306ad80",
       "range": {
         "startLine": 314,
         "startChar": 27,
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6343a32d_6c1e2b90",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-18T11:23:04Z",
+      "side": 1,
+      "message": "Done (the `\u003d\u003d 41` got lost in copy-paste)",
+      "parentUuid": "4537e267_4c188432",
+      "range": {
+        "startLine": 317,
+        "startChar": 24,
+        "endLine": 317,
+        "endChar": 31
+      },
+      "revId": "254c3cdc828a5f58c98017cae59ca623d5e92c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8e48550_fb94d3d5",
@@ -152,6 +296,30 @@
       "writtenOn": "2023-10-17T16:54:49Z",
       "side": 1,
       "message": "Please use a constant, and have it defined in `dex_format.h`.",
+      "range": {
+        "startLine": 338,
+        "startChar": 17,
+        "endLine": 338,
+        "endChar": 19
+      },
+      "revId": "254c3cdc828a5f58c98017cae59ca623d5e92c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bf62d7c_18ffb9ca",
+        "filename": "slicer/writer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-18T11:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8e48550_fb94d3d5",
       "range": {
         "startLine": 338,
         "startChar": 17,
