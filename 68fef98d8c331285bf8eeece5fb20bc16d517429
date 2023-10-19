@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46703234_afe58f45",
+        "filename": "slicer/export/slicer/dex_format.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-10-19T17:42:35Z",
+      "side": 1,
+      "message": "So far eveything was either v40 or v41. Why did you pick 35? Was it the last time the header fields were updated?",
+      "parentUuid": "f6e8d415_2396e2c1",
+      "range": {
+        "startLine": 154,
+        "startChar": 36,
+        "endLine": 154,
+        "endChar": 38
+      },
+      "revId": "68fef98d8c331285bf8eeece5fb20bc16d517429",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a5e3aa0_af6922b9",
         "filename": "slicer/export/slicer/dex_format.h",
         "patchSetId": 9
