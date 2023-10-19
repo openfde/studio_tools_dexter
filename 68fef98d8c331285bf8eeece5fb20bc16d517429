@@ -64,6 +64,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6e8d415_2396e2c1",
+        "filename": "slicer/export/slicer/dex_format.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-19T12:45:48Z",
+      "side": 1,
+      "message": "I assume you want to continue to support reading older dex versions?",
+      "parentUuid": "d494e1c4_cfa51d24",
+      "range": {
+        "startLine": 154,
+        "startChar": 36,
+        "endLine": 154,
+        "endChar": 38
+      },
+      "revId": "68fef98d8c331285bf8eeece5fb20bc16d517429",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d7eaeb_4b672737",
+        "filename": "slicer/export/slicer/dex_format.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-19T12:45:48Z",
+      "side": 1,
+      "message": "I would say \"dex\\n\" is magic and \"041\\0\" is version.",
+      "parentUuid": "fb7fb2fb_abe7dd41",
+      "range": {
+        "startLine": 154,
+        "startChar": 22,
+        "endLine": 154,
+        "endChar": 33
+      },
+      "revId": "68fef98d8c331285bf8eeece5fb20bc16d517429",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a5e3aa0_af6922b9",
@@ -110,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cecbfc77_e4cf90be",
+        "filename": "slicer/export/slicer/dex_format.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-19T12:45:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7c49ece3_778f80c0",
+      "range": {
+        "startLine": 155,
+        "startChar": 22,
+        "endLine": 155,
+        "endChar": 33
+      },
+      "revId": "68fef98d8c331285bf8eeece5fb20bc16d517429",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4761c570_b6fb1ece",
@@ -123,6 +195,30 @@
       "writtenOn": "2023-10-18T17:26:30Z",
       "side": 1,
       "message": "nit: I realize now that my name suggestion is confusing with the Header size. Perhaps `GetMagic` is a better name?",
+      "range": {
+        "startLine": 159,
+        "startChar": 12,
+        "endLine": 159,
+        "endChar": 22
+      },
+      "revId": "68fef98d8c331285bf8eeece5fb20bc16d517429",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01ca6c3f_e1bcadb1",
+        "filename": "slicer/export/slicer/dex_format.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-19T12:45:48Z",
+      "side": 1,
+      "message": "I think if there was function `GetMagic` it should return \"dex\\n\".",
+      "parentUuid": "4761c570_b6fb1ece",
       "range": {
         "startLine": 159,
         "startChar": 12,
