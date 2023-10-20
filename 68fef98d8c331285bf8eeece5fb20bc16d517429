@@ -136,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe37ef05_52e61114",
+        "filename": "slicer/export/slicer/dex_format.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2023-10-20T13:45:15Z",
+      "side": 1,
+      "message": "`35` is the oldest version ART supports.  I am pretty sure there are still plenty of pre-v40 (Android Q) dex files around.  Even new apps don\u0027t really have incentive to use v40 unless they need it.",
+      "parentUuid": "46703234_afe58f45",
+      "range": {
+        "startLine": 154,
+        "startChar": 36,
+        "endLine": 154,
+        "endChar": 38
+      },
+      "revId": "68fef98d8c331285bf8eeece5fb20bc16d517429",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a5e3aa0_af6922b9",
