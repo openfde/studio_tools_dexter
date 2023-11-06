@@ -33,6 +33,24 @@
       "message": "Also adding Sergey for owner review - Hi Sergey, we need this change in to make our bots green. Could you PTAL?",
       "revId": "bf3186be382a72b5394bdd8fe7dd75de3d836683",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d0576f_06e7777c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1098853
+      },
+      "writtenOn": "2023-11-06T09:51:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7240bce_555db0bb",
+      "revId": "bf3186be382a72b5394bdd8fe7dd75de3d836683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
