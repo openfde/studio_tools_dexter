@@ -1,25 +1,15 @@
 {
-  "presubmit": [
-    {
-      "name": "CtsInlineMockingTestCases",
-      "options": [
+    "presubmit": [
         {
-          "exclude-annotation": "androidx.test.filters.LargeTest"
-        }
-      ]
-    },
-    {
-      "name": "CtsExtendedMockingTestCases",
-      "options": [
+            "name": "CtsInlineMockingTestCases_NoLargeTest"
+        },
         {
-          "exclude-annotation": "androidx.test.filters.LargeTest"
+            "name": "CtsExtendedMockingTestCases_NoLargeTest"
         }
-      ]
-    }
-  ],
-  "imports": [
-    {
-      "path": "cts/hostsidetests/jvmti"
-    }
-  ]
+    ],
+    "imports": [
+        {
+            "path": "cts/hostsidetests/jvmti"
+        }
+    ]
 }

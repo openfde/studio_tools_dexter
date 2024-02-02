@@ -1,8 +1,12 @@
-package {
-    default_applicable_licenses: ["Android-Apache-2.0"],
+
+test_module_config {
+  name: "CtsInlineMockingTestCases_NoLargeTest",
+  base: "CtsInlineMockingTestCases",
+  exclude-annotations: ["androidx.test.filters.LargeTest"]
 }
 
-subdirs = [
-    "dexter",
-    "slicer",
-]
+test_module_config {
+  name: "CtsExtendedMockingTestCases_NoLargeTest",
+  base: "CtsExtendedMockingTestCases",
+  exclude-annotations: ["androidx.test.filters.LargeTest"]
+}
