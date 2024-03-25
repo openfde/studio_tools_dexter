@@ -33,6 +33,24 @@
       "message": "Folks, seems like this patch is ready to be merged",
       "revId": "93caac6d558fa1159eaead44e43b19f90a209a88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "682714fa_2144a1f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-03-25T18:26:45Z",
+      "side": 1,
+      "message": "What else is needed from OWNERS?",
+      "parentUuid": "82103335_b3104021",
+      "revId": "93caac6d558fa1159eaead44e43b19f90a209a88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
