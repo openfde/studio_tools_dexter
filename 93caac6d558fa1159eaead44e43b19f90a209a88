@@ -16,6 +16,23 @@
       "message": "Hi there, I am not sure who should review this fix. I would be appreciate if you add most appropriate person for that. Thank you in advance!",
       "revId": "93caac6d558fa1159eaead44e43b19f90a209a88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82103335_b3104021",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3190653
+      },
+      "writtenOn": "2024-03-25T11:09:29Z",
+      "side": 1,
+      "message": "Folks, seems like this patch is ready to be merged",
+      "revId": "93caac6d558fa1159eaead44e43b19f90a209a88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
